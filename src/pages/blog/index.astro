@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import IntestazionePagina from '../../components/IntestazionePagina.astro';
+import CardArticolo from '../../components/CardArticolo.astro';
+import { articoliPubblicati } from '../../utils/blog';
+import { aree } from '../../data/aree';
+
+const articoli = await articoliPubblicati();
+---
+
+<Base titolo="Giurisprudenza" descrizione="Commenti e approfondimenti sulle più rilevanti pronunce della Corte di Cassazione in materia civile.">
+  <IntestazionePagina
+    occhiello="Blog · Giurisprudenza"
+    titolo="Osservatorio sulla Cassazione civile"
+    sottotitolo="Le pronunce più rilevanti della Suprema Corte spiegate in modo chiaro, con indicazioni pratiche per cittadini e imprese."
+    briciole={[{ label: 'Giurisprudenza' }]}
+  />
+
+  <section class="py-20">
+    <div class="container-sito">
+      <div class="flex flex-wrap gap-3" role="group" aria-label="Filtra per categoria">
+        <button type="button" data-filtro="" class="filtro rounded-full border border-notte-900 bg-notte-900 px-4 py-2 text-xs font-semibold text-white">Tutti</button>
+        {
+          aree.map((a) => (
+            <button type="button" data-filtro={a.titolo} class="filtro rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-600 hover:border-notte-900">
+              {a.titoloBreve}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          articoli.map((articolo) => (
+            <div data-categoria={articolo.data.categoria}>
+              <CardArticolo articolo={articolo} />
+            </div>
+          ))
+        }
+      </div>
+      <p id="vuoto" class="mt-10 hidden text-slate-500">Nessun articolo in questa categoria.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const bottoni = document.querySelectorAll<HTMLButtonElement>('.filtro');
+  const schede = document.querySelectorAll<HTMLElement>('[data-categoria]');
+  const vuoto = document.getElementById('vuoto');
+  const attivi = ['bg-notte-900', 'text-white', 'border-notte-900'];
+  bottoni.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filtro;
+      bottoni.forEach((x) => {
+        x.classList.remove(...attivi);
+        x.classList.add('text-slate-600');
+      });
+      b.classList.add(...attivi);
+      b.classList.remove('text-slate-600');
+      let visibili = 0;
+      schede.forEach((s) => {
+        const mostra = !f || s.dataset.categoria === f;
+        s.hidden = !mostra;
+        if (mostra) visibili++;
+      });
+      vuoto?.classList.toggle('hidden', visibili > 0);
+    }),
+  );
+</script>

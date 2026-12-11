@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+interface Props {
+  titolo?: string;
+  testo?: string;
+  tema?: string;
+}
+const {
+  titolo = 'Hai bisogno di una consulenza?',
+  testo = 'Descrivi brevemente la tua situazione: verrai ricontattato per fissare un appuntamento presso lo studio o in videochiamata.',
+  tema,
+} = Astro.props;
+const link = tema ? `/contatti?tema=${encodeURIComponent(tema)}#modulo` : '/contatti#modulo';
+---
+
+<aside class="relative overflow-hidden rounded-sm bg-notte-900 px-8 py-10 text-white md:px-12">
+  <div class="absolute top-0 left-0 h-full w-1 bg-oro-500"></div>
+  <p class="text-xs font-semibold tracking-[0.25em] text-oro-400 uppercase">Consulenza legale</p>
+  <h2 class="mt-3 text-3xl font-semibold text-white">{titolo}</h2>
+  <p class="mt-4 max-w-2xl leading-relaxed text-slate-300">{testo}</p>
+  <div class="mt-8 flex flex-wrap gap-4">
+    <a href={link} class="btn-oro">Richiedi una consulenza</a>
+    <a href={`tel:${site.contatti.telefono.replace(/[^+\d]/g, '')}`} class="btn-outline">Chiama lo studio</a>
+  </div>
+</aside>

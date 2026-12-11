@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import IntestazionePagina from '../components/IntestazionePagina.astro';
+import FotoAvvocato from '../components/FotoAvvocato.astro';
+import BoxConsulenza from '../components/BoxConsulenza.astro';
+import { site } from '../data/site';
+
+// TODO: completare con i dati reali del percorso professionale
+const formazione = [
+  { anno: '[Anno]', titolo: 'Laurea in Giurisprudenza', luogo: '[Università]' },
+  { anno: '[Anno]', titolo: 'Abilitazione all’esercizio della professione forense', luogo: '[Corte d’Appello]' },
+  { anno: '[Anno]', titolo: 'Iscrizione all’Albo degli Avvocati', luogo: site.deontologia.ordine },
+  { anno: '[Anno]', titolo: '[Corso di perfezionamento / master in diritto civile]', luogo: '[Ente]' },
+];
+
+const approccio = [
+  {
+    titolo: 'Ascolto e analisi',
+    testo: 'Il primo incontro è dedicato alla comprensione dei fatti, dei documenti e degli obiettivi del cliente. Solo dopo un esame completo viene proposta una strategia.',
+  },
+  {
+    titolo: 'Comunicazione chiara',
+    testo: 'Il cliente viene informato in modo comprensibile sulle possibili soluzioni, sui rischi, sui tempi prevedibili e sui costi, con preventivo scritto.',
+  },
+  {
+    titolo: 'Strategia su misura',
+    testo: 'Ogni controversia ha caratteristiche proprie. La scelta tra accordo, mediazione o giudizio viene ponderata caso per caso, nell’interesse esclusivo dell’assistito.',
+  },
+];
+---
+
+<Base titolo="Chi Sono" descrizione={`Profilo professionale dell'${site.avvocato}: formazione, attività e approccio al cliente nel diritto civile.`}>
+  <IntestazionePagina
+    occhiello="Chi sono"
+    titolo={site.avvocato}
+    sottotitolo="Avvocato civilista. Consulenza e assistenza giudiziale per privati, famiglie, professionisti e imprese."
+    briciole={[{ label: 'Chi Sono' }]}
+  />
+
+  <section class="py-20 md:py-24">
+    <div class="container-sito grid gap-16 lg:grid-cols-[1fr_1.4fr]">
+      <FotoAvvocato class="mx-auto w-full max-w-sm lg:sticky lg:top-28 lg:self-start" />
+
+      <div>
+        <p class="occhiello">Profilo professionale</p>
+        <h2 class="mt-3 text-4xl font-semibold">Il diritto civile come strumento al servizio delle persone</h2>
+        <div class="filetto"></div>
+        <div class="prose prose-lg prose-slate mt-8 max-w-none prose-headings:font-serif">
+          <p>
+            L’{site.avvocato} esercita la professione forense dedicandosi in via prevalente al diritto civile. Il suo
+            lavoro si concentra sulle questioni che toccano più da vicino la vita delle persone: la famiglia e il
+            patrimonio, i contratti, la casa, il risarcimento dei danni subiti.
+          </p>
+          <p>
+            [Inserire qui una breve presentazione personale: esperienze professionali significative, collaborazioni,
+            attività di studio e approfondimento, eventuali incarichi o pubblicazioni.]
+          </p>
+          <p>
+            Lo studio assiste i clienti sia nella fase stragiudiziale — consulenza, redazione di atti e contratti,
+            negoziazione — sia dinanzi all’autorità giudiziaria, con attenzione costante all’evoluzione della
+            giurisprudenza della Corte di Cassazione.
+          </p>
+        </div>
+
+        <h3 class="mt-16 text-3xl font-semibold">Formazione e percorso</h3>
+        <ol class="mt-8 space-y-0 border-l border-oro-500/50">
+          {
+            formazione.map((f) => (
+              <li class="relative pb-8 pl-8 last:pb-0">
+                <span class="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full bg-oro-500" />
+                <p class="text-xs font-semibold tracking-widest text-oro-600 uppercase">{f.anno}</p>
+                <p class="mt-1 font-serif text-xl text-notte-900">{f.titolo}</p>
+                <p class="text-sm text-slate-500">{f.luogo}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-avorio py-20 md:py-24">
+    <div class="container-sito">
+      <div class="max-w-2xl">
+        <p class="occhiello">Approccio al cliente</p>
+        <h2 class="mt-3 text-4xl font-semibold">Un rapporto fondato su fiducia e trasparenza</h2>
+        <div class="filetto"></div>
+      </div>
+      <div class="mt-12 grid gap-8 md:grid-cols-3">
+        {
+          approccio.map((a, i) => (
+            <div class="border-t-2 border-oro-500 bg-white p-8">
+              <p class="font-serif text-5xl text-oro-500/70">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="mt-4 text-2xl font-semibold">{a.titolo}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">{a.testo}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container-sito"><BoxConsulenza /></div>
+  </section>
+</Base>

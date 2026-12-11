@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import IntestazionePagina from '../../components/IntestazionePagina.astro';
+import Icona from '../../components/Icona.astro';
+import BoxConsulenza from '../../components/BoxConsulenza.astro';
+import { aree } from '../../data/aree';
+---
+
+<Base titolo="Aree di Attività" descrizione="Aree di attività dello studio: famiglia e successioni, responsabilità civile e risarcimento danni, contrattualistica e recupero crediti, diritto immobiliare e condominiale.">
+  <IntestazionePagina
+    occhiello="Aree di attività"
+    titolo="Assistenza in diritto civile"
+    sottotitolo="Consulenza preventiva, attività stragiudiziale e difesa in giudizio nei principali settori del diritto civile."
+    briciole={[{ label: 'Aree di Attività' }]}
+  />
+
+  <section class="py-20 md:py-24">
+    <div class="container-sito space-y-8">
+      {
+        aree.map((a, i) => (
+          <article class="grid gap-8 border border-slate-200 p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-notte-900 text-oro-300">
+              <Icona nome={a.icona} class="h-8 w-8" />
+            </span>
+            <div>
+              <p class="text-xs font-semibold tracking-widest text-oro-600">{String(i + 1).padStart(2, '0')}</p>
+              <h2 class="mt-1 text-3xl font-semibold">{a.titolo}</h2>
+              <p class="mt-3 max-w-2xl text-slate-600">{a.intro}</p>
+            </div>
+            <a href={`/aree-di-attivita/${a.slug}`} class="btn-notte whitespace-nowrap">
+              Approfondisci <Icona nome="freccia" class="h-4 w-4" />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="pb-20">
+    <div class="container-sito"><BoxConsulenza /></div>
+  </section>
+</Base>

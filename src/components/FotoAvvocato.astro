@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+interface Props {
+  class?: string;
+}
+const { class: classe = '' } = Astro.props;
+---
+
+<figure class:list={['relative', classe]}>
+  <div class="absolute -right-4 -bottom-4 h-full w-full border border-oro-500/60"></div>
+  {
+    site.foto ? (
+      <img
+        src={site.foto}
+        alt={`Ritratto dell'${site.avvocato}`}
+        class="relative aspect-[4/5] w-full object-cover shadow-2xl"
+        width="640"
+        height="800"
+        loading="eager"
+        fetchpriority="high"
+      />
+    ) : (
+      <div class="relative flex aspect-[4/5] w-full flex-col items-center justify-center bg-gradient-to-br from-notte-700 to-notte-950 shadow-2xl">
+        <span class="font-serif text-8xl font-semibold text-oro-400/90">DLG</span>
+        <span class="mt-4 px-6 text-center text-xs tracking-[0.2em] text-slate-400 uppercase">
+          Spazio per la foto
+          <br />
+          dell’Avv. Domenico La Gatta
+        </span>
+      </div>
+    )
+  }
+</figure>

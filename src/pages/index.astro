@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import FotoAvvocato from '../components/FotoAvvocato.astro';
+import Icona from '../components/Icona.astro';
+import CardArticolo from '../components/CardArticolo.astro';
+import BoxConsulenza from '../components/BoxConsulenza.astro';
+import { aree } from '../data/aree';
+import { site } from '../data/site';
+import { articoliPubblicati } from '../utils/blog';
+
+const ultimi = (await articoliPubblicati()).slice(0, 3);
+
+// Punti di forza formulati in modo oggettivo, senza toni comparativi o autocelebrativi (art. 35 CDF)
+const puntiDiForza = [
+  {
+    icona: 'dialogo' as const,
+    titolo: 'Rapporto diretto',
+    testo: 'Ogni pratica è seguita personalmente dall’avvocato, che resta il riferimento del cliente in tutte le fasi.',
+  },
+  {
+    icona: 'documento' as const,
+    titolo: 'Chiarezza su costi e tempi',
+    testo: 'Preventivo scritto sin dal primo incarico e informazioni puntuali sullo stato della pratica e sulle prospettive.',
+  },
+  {
+    icona: 'bilancia' as const,
+    titolo: 'Aggiornamento costante',
+    testo: 'Studio continuo della giurisprudenza di legittimità e di merito, a beneficio della strategia difensiva.',
+  },
+  {
+    icona: 'scudo' as const,
+    titolo: 'Soluzioni prima del giudizio',
+    testo: 'Negoziazione assistita e mediazione, quando opportune, per tutelare i diritti contenendo tempi e costi.',
+  },
+];
+---
+
+<Base>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-notte-900 text-white">
+    <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(circle at 1px 1px, #cdb382 1px, transparent 0); background-size: 28px 28px;"></div>
+    <div class="pointer-events-none absolute -top-40 -right-40 h-[32rem] w-[32rem] rounded-full bg-notte-600/30 blur-3xl"></div>
+
+    <div class="container-sito relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1.25fr_1fr]">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.3em] text-oro-400 uppercase">Studio Legale · Diritto Civile</p>
+        <h1 class="mt-5 text-5xl leading-[1.05] font-semibold text-white md:text-6xl lg:text-7xl">
+          Tutela dei diritti,<br />
+          <span class="text-oro-300 italic">con chiarezza.</span>
+        </h1>
+        <div class="filetto"></div>
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
+          L’{site.avvocato} assiste privati, famiglie e imprese nelle questioni di diritto civile: dalla consulenza
+          preventiva alla difesa in giudizio, con un linguaggio comprensibile e una strategia condivisa.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="/contatti#modulo" class="btn-oro">
+            Richiedi una consulenza
+            <Icona nome="freccia" class="h-4 w-4" />
+          </a>
+          <a href="/aree-di-attivita" class="btn-outline">Aree di attività</a>
+        </div>
+      </div>
+
+      <FotoAvvocato class="mx-auto w-full max-w-sm lg:max-w-none" />
+    </div>
+  </section>
+
+  <!-- PROPOSTA DI VALORE -->
+  <section class="border-b border-slate-200 bg-avorio">
+    <div class="container-sito grid gap-8 py-12 text-center md:grid-cols-3">
+      <div>
+        <p class="font-serif text-2xl text-notte-900">Ascolto</p>
+        <p class="mt-2 text-sm text-slate-600">Analisi attenta del caso e degli obiettivi del cliente.</p>
+      </div>
+      <div class="md:border-x md:border-slate-300">
+        <p class="font-serif text-2xl text-notte-900">Strategia</p>
+        <p class="mt-2 text-sm text-slate-600">Valutazione realistica di rischi, costi e alternative.</p>
+      </div>
+      <div>
+        <p class="font-serif text-2xl text-notte-900">Tutela</p>
+        <p class="mt-2 text-sm text-slate-600">Difesa rigorosa, in sede stragiudiziale e giudiziale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREE DI ATTIVITÀ -->
+  <section class="py-20 md:py-28">
+    <div class="container-sito">
+      <div class="max-w-2xl">
+        <p class="occhiello">Aree di attività</p>
+        <h2 class="mt-3 text-4xl font-semibold md:text-5xl">Diritto civile, in tutte le sue articolazioni</h2>
+        <div class="filetto"></div>
+      </div>
+
+      <div class="mt-14 grid gap-px overflow-hidden border border-slate-200 bg-slate-200 md:grid-cols-2">
+        {
+          aree.map((a) => (
+            <a href={`/aree-di-attivita/${a.slug}`} class="group flex flex-col bg-white p-8 transition-colors hover:bg-avorio md:p-10">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full border border-oro-500/40 text-oro-600 transition-colors group-hover:bg-notte-900 group-hover:text-oro-300">
+                <Icona nome={a.icona} class="h-7 w-7" />
+              </span>
+              <h3 class="mt-6 text-2xl font-semibold">{a.titolo}</h3>
+              <p class="mt-2 text-sm text-slate-600">{a.sottotitolo}</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-notte-800 group-hover:text-oro-600">
+                Scopri di più <Icona nome="freccia" class="h-4 w-4" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PUNTI DI FORZA -->
+  <section class="bg-notte-900 py-20 text-white md:py-28">
+    <div class="container-sito">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold tracking-[0.2em] text-oro-400 uppercase">Il metodo dello studio</p>
+        <h2 class="mt-3 text-4xl font-semibold text-white md:text-5xl">Un approccio fondato su trasparenza e rigore</h2>
+        <div class="filetto"></div>
+      </div>
+      <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          puntiDiForza.map((p) => (
+            <div>
+              <Icona nome={p.icona} class="h-9 w-9 text-oro-400" />
+              <h3 class="mt-5 text-2xl font-semibold text-white">{p.titolo}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">{p.testo}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ULTIMI ARTICOLI -->
+  <section class="bg-avorio py-20 md:py-28">
+    <div class="container-sito">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="occhiello">Giurisprudenza</p>
+          <h2 class="mt-3 text-4xl font-semibold md:text-5xl">Le ultime dalla Cassazione civile</h2>
+          <div class="filetto"></div>
+        </div>
+        <a href="/blog" class="btn-notte">Tutti gli articoli</a>
+      </div>
+      <div class="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {ultimi.map((articolo) => <CardArticolo articolo={articolo} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20">
+    <div class="container-sito">
+      <BoxConsulenza />
+    </div>
+  </section>
+</Base>

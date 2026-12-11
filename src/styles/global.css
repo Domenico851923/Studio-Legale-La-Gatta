@@ -1,0 +1,73 @@
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/600-italic.css';
+@import '@fontsource/cormorant-garamond/700.css';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Blu notte */
+  --color-notte-950: #0a1320;
+  --color-notte-900: #0f1c2e;
+  --color-notte-800: #162a43;
+  --color-notte-700: #1e3a5c;
+  --color-notte-600: #2b4d75;
+
+  /* Oro tenue */
+  --color-oro-300: #dcc89d;
+  --color-oro-400: #cdb382;
+  --color-oro-500: #b89b5e;
+  --color-oro-600: #9a7f45;
+
+  /* Avorio / carta */
+  --color-avorio: #f8f6f1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-white font-sans text-slate-700;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-notte-900;
+    letter-spacing: -0.005em;
+  }
+  ::selection {
+    @apply bg-oro-300 text-notte-900;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-oro-500;
+  }
+}
+
+@utility container-sito {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-semibold tracking-wide transition-colors duration-200;
+}
+@utility btn-oro {
+  @apply btn bg-oro-500 text-notte-950 hover:bg-oro-400;
+}
+@utility btn-outline {
+  @apply btn border border-white/40 text-white hover:border-oro-400 hover:text-oro-300;
+}
+@utility btn-notte {
+  @apply btn bg-notte-900 text-white hover:bg-notte-700;
+}
+@utility occhiello {
+  @apply text-xs font-semibold tracking-[0.2em] text-oro-600 uppercase;
+}
+@utility filetto {
+  @apply mt-5 h-px w-16 bg-oro-500;
+}
+@utility campo {
+  @apply w-full rounded-sm border border-slate-300 bg-white px-4 py-3 text-slate-800 placeholder:text-slate-400 focus:border-notte-600 focus:ring-1 focus:ring-notte-600 focus:outline-none;
+}

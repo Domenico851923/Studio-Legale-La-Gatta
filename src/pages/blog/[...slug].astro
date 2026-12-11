@@ -1,0 +1,117 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import IntestazionePagina from '../../components/IntestazionePagina.astro';
+import BoxConsulenza from '../../components/BoxConsulenza.astro';
+import CardArticolo from '../../components/CardArticolo.astro';
+import { articoliPubblicati } from '../../utils/blog';
+import { areaPerTitolo } from '../../data/aree';
+import { formattaData } from '../../utils/date';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (async () => {
+  const articoli = await articoliPubblicati();
+  return articoli.map((articolo) => ({ params: { slug: articolo.id }, props: { articolo } }));
+}) satisfies GetStaticPaths;
+
+const { articolo } = Astro.props as { articolo: CollectionEntry<'blog'> };
+const { Content } = await render(articolo);
+const { titolo, descrizione, data, sentenza, categoria, tag } = articolo.data;
+const area = areaPerTitolo(categoria);
+const altri = (await articoliPubblicati()).filter((a) => a.id !== articolo.id).slice(0, 2);
+
+const articoloLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: titolo,
+  description: descrizione,
+  datePublished: data.toISOString(),
+  author: { '@type': 'Person', name: 'Domenico La Gatta', jobTitle: 'Avvocato' },
+  publisher: { '@type': 'Organization', name: site.nome },
+  about: sentenza,
+  articleSection: categoria,
+  keywords: tag.join(', '),
+  inLanguage: 'it-IT',
+};
+---
+
+<Base titolo={titolo} descrizione={descrizione} tipo="article" jsonLd={articoloLd}>
+  <IntestazionePagina
+    occhiello={categoria}
+    titolo={titolo}
+    briciole={[{ href: '/blog', label: 'Giurisprudenza' }, { label: sentenza }]}
+  >
+    <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+      <div>
+        <dt class="text-xs tracking-widest text-slate-400 uppercase">Pubblicato il</dt>
+        <dd class="mt-1 text-white"><time datetime={data.toISOString()}>{formattaData(data)}</time></dd>
+      </div>
+      <div>
+        <dt class="text-xs tracking-widest text-slate-400 uppercase">Pronuncia</dt>
+        <dd class="mt-1 font-semibold text-oro-300">{sentenza}</dd>
+      </div>
+      <div>
+        <dt class="text-xs tracking-widest text-slate-400 uppercase">Categoria</dt>
+        <dd class="mt-1 text-white">
+          {area ? <a href={`/aree-di-attivita/${area.slug}`} class="underline decoration-oro-500/60 underline-offset-4 hover:text-oro-300">{categoria}</a> : categoria}
+        </dd>
+      </div>
+    </dl>
+  </IntestazionePagina>
+
+  <article class="py-16 md:py-20">
+    <div class="container-sito">
+      <div class="mx-auto max-w-3xl">
+        <div class="mb-10 border-l-4 border-oro-500 bg-avorio px-6 py-5">
+          <p class="text-xs font-semibold tracking-widest text-oro-600 uppercase">In sintesi</p>
+          <p class="mt-2 font-serif text-xl leading-relaxed text-notte-900">{descrizione}</p>
+        </div>
+
+        <div
+          class="prose prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:text-notte-900 prose-h2:text-3xl prose-a:text-notte-700 prose-a:decoration-oro-500 prose-blockquote:border-oro-500 prose-blockquote:font-serif prose-blockquote:text-xl prose-blockquote:text-notte-800 prose-strong:text-notte-900"
+        >
+          <Content />
+        </div>
+
+        {
+          tag.length > 0 && (
+            <ul class="mt-12 flex flex-wrap gap-2">
+              {tag.map((t) => (
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">#{t}</li>
+              ))}
+            </ul>
+          )
+        }
+
+        <p class="mt-10 text-xs leading-relaxed text-slate-500">
+          Il presente contributo ha finalità esclusivamente informative e non costituisce parere legale. Per una
+          valutazione del caso concreto è necessaria una consulenza personalizzata.
+        </p>
+
+        <!-- Box finale: consulenza sul tema trattato -->
+        <div class="mt-12">
+          <BoxConsulenza
+            titolo="Ti trovi in una situazione simile?"
+            testo={`Se la questione affrontata in questo articolo riguarda anche te, puoi richiedere una consulenza in materia di ${categoria.toLowerCase()}. Lo studio valuterà il tuo caso alla luce della giurisprudenza più recente.`}
+            tema={categoria}
+          />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    altri.length > 0 && (
+      <section class="bg-avorio py-20">
+        <div class="container-sito">
+          <h2 class="text-3xl font-semibold">Altri approfondimenti</h2>
+          <div class="filetto" />
+          <div class="mt-10 grid gap-8 md:grid-cols-2">
+            {altri.map((a) => <CardArticolo articolo={a} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>

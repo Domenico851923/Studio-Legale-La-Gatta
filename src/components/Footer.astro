@@ -1,0 +1,57 @@
+---
+import { site, navigazione } from '../data/site';
+import { aree } from '../data/aree';
+const { contatti: c, deontologia: d } = site;
+const anno = new Date().getFullYear();
+---
+
+<footer class="bg-notte-950 text-slate-300">
+  <div class="container-sito grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <p class="font-serif text-2xl text-white">{site.avvocato}</p>
+      <p class="mt-1 text-xs tracking-[0.25em] text-oro-400 uppercase">Studio Legale</p>
+      <p class="mt-5 text-sm leading-relaxed text-slate-400">
+        Assistenza giudiziale e stragiudiziale in materia di diritto civile, per privati, professionisti e imprese.
+      </p>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] text-oro-400 uppercase">Aree di attività</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {aree.map((a) => <li><a href={`/aree-di-attivita/${a.slug}`} class="hover:text-white">{a.titolo}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] text-oro-400 uppercase">Lo studio</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {navigazione.slice(1).map((v) => <li><a href={v.href} class="hover:text-white">{v.label}</a></li>)}
+        <li><a href="/privacy-policy" class="hover:text-white">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] text-oro-400 uppercase">Contatti</p>
+      <address class="mt-4 space-y-2 text-sm not-italic">
+        <p>{c.indirizzo}<br />{c.cap} {c.citta} ({c.provincia})</p>
+        <p>Tel. <a href={`tel:${c.telefono.replace(/[^+\d]/g, '')}`} class="hover:text-white">{c.telefono}</a></p>
+        <p><a href={`mailto:${c.email}`} class="hover:text-white">{c.email}</a></p>
+        <p>PEC: {c.pec}</p>
+      </address>
+    </div>
+  </div>
+
+  <!-- Informazioni obbligatorie (art. 17 Codice Deontologico Forense) -->
+  <div class="border-t border-white/10">
+    <div class="container-sito py-6 text-xs leading-relaxed text-slate-500">
+      <p>
+        © {anno} {site.nome} · Iscritto all’{d.ordine} · P.IVA {d.piva} · C.F. {d.codiceFiscale} ·
+        Polizza RC professionale {d.polizzaCompagnia} n. {d.polizzaNumero}
+      </p>
+      <p class="mt-2">
+        Le informazioni contenute nel sito hanno carattere generale e non costituiscono parere legale. Il sito è redatto
+        nel rispetto degli artt. 17 e 35 del Codice Deontologico Forense.
+      </p>
+    </div>
+  </div>
+</footer>

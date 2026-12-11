@@ -1,0 +1,115 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import IntestazionePagina from '../../components/IntestazionePagina.astro';
+import Icona from '../../components/Icona.astro';
+import BoxConsulenza from '../../components/BoxConsulenza.astro';
+import CardArticolo from '../../components/CardArticolo.astro';
+import { aree, type Area } from '../../data/aree';
+import { articoliPubblicati } from '../../utils/blog';
+
+export const getStaticPaths = (() => aree.map((area) => ({ params: { slug: area.slug }, props: { area } }))) satisfies GetStaticPaths;
+
+const { area } = Astro.props as { area: Area };
+const correlati = (await articoliPubblicati()).filter((a) => a.data.categoria === area.titolo).slice(0, 3);
+const altre = aree.filter((a) => a.slug !== area.slug);
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: area.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: f.risposta },
+  })),
+};
+---
+
+<Base titolo={area.titolo} descrizione={`${area.titolo}: ${area.sottotitolo}. Assistenza legale dell'Avv. Domenico La Gatta.`} jsonLd={faqLd}>
+  <IntestazionePagina
+    occhiello="Area di attività"
+    titolo={area.titolo}
+    sottotitolo={area.sottotitolo}
+    briciole={[{ href: '/aree-di-attivita', label: 'Aree di Attività' }, { label: area.titoloBreve }]}
+  />
+
+  <section class="py-20 md:py-24">
+    <div class="container-sito grid gap-16 lg:grid-cols-[1.6fr_1fr]">
+      <div>
+        <p class="font-serif text-2xl leading-relaxed text-notte-800">{area.intro}</p>
+        <div class="prose prose-slate prose-lg mt-8 max-w-none">
+          {area.descrizione.map((p) => <p>{p}</p>)}
+        </div>
+
+        <h2 class="mt-14 text-3xl font-semibold">Domande frequenti</h2>
+        <div class="filetto"></div>
+        <div class="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+          {
+            area.faq.map((f) => (
+              <details class="group py-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-xl text-notte-900">
+                  {f.domanda}
+                  <span class="text-2xl text-oro-500 transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-4 leading-relaxed text-slate-600">{f.risposta}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <div class="bg-avorio p-8">
+          <p class="occhiello">Di cosa si occupa lo studio</p>
+          <ul class="mt-6 space-y-3">
+            {
+              area.servizi.map((s) => (
+                <li class="flex gap-3 text-sm text-slate-700">
+                  <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-oro-500" />
+                  {s}
+                </li>
+              ))
+            }
+          </ul>
+          <a href={`/contatti?tema=${encodeURIComponent(area.titolo)}#modulo`} class="btn-oro mt-8 w-full">Richiedi una consulenza</a>
+        </div>
+
+        <div class="mt-8 border border-slate-200 p-8">
+          <p class="occhiello">Altre aree</p>
+          <ul class="mt-4 space-y-3 text-sm">
+            {
+              altre.map((a) => (
+                <li>
+                  <a href={`/aree-di-attivita/${a.slug}`} class="flex items-center justify-between gap-3 text-notte-800 hover:text-oro-600">
+                    {a.titolo} <Icona nome="freccia" class="h-4 w-4 flex-none" />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {
+    correlati.length > 0 && (
+      <section class="bg-avorio py-20">
+        <div class="container-sito">
+          <p class="occhiello">Giurisprudenza</p>
+          <h2 class="mt-3 text-3xl font-semibold">Approfondimenti su questo tema</h2>
+          <div class="filetto" />
+          <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {correlati.map((articolo) => <CardArticolo articolo={articolo} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="py-20">
+    <div class="container-sito">
+      <BoxConsulenza titolo={`Una questione di ${area.titoloBreve.toLowerCase()}?`} tema={area.titolo} />
+    </div>
+  </section>
+</Base>

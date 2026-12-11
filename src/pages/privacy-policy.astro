@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import IntestazionePagina from '../components/IntestazionePagina.astro';
+import { site } from '../data/site';
+const { contatti: c } = site;
+---
+
+<Base titolo="Privacy Policy" descrizione="Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679.">
+  <IntestazionePagina titolo="Informativa privacy" briciole={[{ label: 'Privacy Policy' }]} />
+  <section class="py-16">
+    <div class="container-sito prose prose-slate max-w-3xl prose-headings:font-serif">
+      <p><em>Testo base da verificare e completare prima della pubblicazione.</em></p>
+      <h2>Titolare del trattamento</h2>
+      <p>{site.avvocato}, {c.indirizzo}, {c.cap} {c.citta} — email {c.email}, PEC {c.pec}.</p>
+      <h2>Dati trattati e finalità</h2>
+      <p>
+        I dati inviati tramite il modulo di contatto (nome, recapiti, contenuto del messaggio) sono trattati
+        esclusivamente per rispondere alla richiesta e, se del caso, per l’eventuale conferimento dell’incarico
+        professionale (art. 6, par. 1, lett. b, GDPR).
+      </p>
+      <h2>Conservazione</h2>
+      <p>I dati sono conservati per il tempo necessario a gestire la richiesta e, in caso di incarico, per i termini previsti dalla legge.</p>
+      <h2>Cookie</h2>
+      <p>
+        Il sito non utilizza cookie di profilazione. La mappa di Google Maps viene caricata solo su richiesta
+        dell’utente e può impostare cookie di terze parti.
+      </p>
+      <h2>Diritti dell’interessato</h2>
+      <p>
+        È possibile esercitare in ogni momento i diritti di cui agli artt. 15–22 GDPR (accesso, rettifica,
+        cancellazione, limitazione, opposizione, portabilità) scrivendo a {c.email}, nonché proporre reclamo al Garante
+        per la protezione dei dati personali.
+      </p>
+    </div>
+  </section>
+</Base>

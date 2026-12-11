@@ -1,0 +1,72 @@
+---
+import { site, navigazione } from '../data/site';
+const percorso = Astro.url.pathname.replace(/\/$/, '') || '/';
+const attivo = (href: string) => (href === '/' ? percorso === '/' : percorso.startsWith(href));
+---
+
+<header class="sticky top-0 z-50 border-b border-white/10 bg-notte-900/95 backdrop-blur">
+  <div class="container-sito flex h-20 items-center justify-between">
+    <a href="/" class="group flex flex-col leading-none" aria-label={`${site.nome} — Home`}>
+      <span class="font-serif text-2xl font-semibold text-white">Domenico La Gatta</span>
+      <span class="mt-1 text-[0.65rem] font-medium tracking-[0.28em] whitespace-nowrap text-oro-400 uppercase">Studio Legale · Diritto Civile</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 xl:flex" aria-label="Navigazione principale">
+      {
+        navigazione.map((v) => (
+          <a
+            href={v.href}
+            class:list={[
+              'relative whitespace-nowrap py-2 text-sm font-medium tracking-wide transition-colors',
+              attivo(v.href) ? 'text-oro-300' : 'text-slate-200 hover:text-white',
+            ]}
+            aria-current={attivo(v.href) ? 'page' : undefined}
+          >
+            {v.label}
+          </a>
+        ))
+      }
+      <a href="/contatti#modulo" class="btn-oro whitespace-nowrap !py-2.5">Richiedi una consulenza</a>
+    </nav>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="text-white xl:hidden"
+      aria-expanded="false"
+      aria-controls="menu-mobile"
+      aria-label="Apri il menu"
+    >
+      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <nav id="menu-mobile" class="hidden border-t border-white/10 bg-notte-900 xl:hidden" aria-label="Navigazione mobile">
+    <div class="container-sito flex flex-col py-4">
+      {
+        navigazione.map((v) => (
+          <a
+            href={v.href}
+            class:list={['border-b border-white/5 py-3 text-base', attivo(v.href) ? 'text-oro-300' : 'text-slate-200']}
+          >
+            {v.label}
+          </a>
+        ))
+      }
+      <a href="/contatti#modulo" class="btn-oro mt-5">Richiedi una consulenza</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu-mobile');
+  btn?.addEventListener('click', () => {
+    const aperto = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!aperto));
+    btn.setAttribute('aria-label', aperto ? 'Apri il menu' : 'Chiudi il menu');
+    menu?.classList.toggle('hidden');
+  });
+</script>

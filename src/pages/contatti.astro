@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import IntestazionePagina from '../components/IntestazionePagina.astro';
+import Icona from '../components/Icona.astro';
+import { site } from '../data/site';
+import { aree } from '../data/aree';
+
+const { contatti: c, deontologia: d } = site;
+const urlMappa = `https://maps.google.com/maps?q=${encodeURIComponent(site.mappaQuery)}&z=16&output=embed`;
+---
+
+<Base titolo="Contatti" descrizione={`Contatta lo ${site.nome}: indirizzo, telefono, email, PEC e modulo per richiedere una consulenza.`}>
+  <IntestazionePagina
+    occhiello="Contatti"
+    titolo="Richiedi una consulenza"
+    sottotitolo="Compila il modulo o contatta direttamente lo studio. Riceverai una risposta per fissare un appuntamento."
+    briciole={[{ label: 'Contatti' }]}
+  />
+
+  <section class="py-20 md:py-24">
+    <div class="container-sito grid gap-16 lg:grid-cols-[1.4fr_1fr]">
+      <!-- MODULO -->
+      <div id="modulo" class="scroll-mt-28">
+        <h2 class="text-3xl font-semibold">Scrivi allo studio</h2>
+        <div class="filetto"></div>
+
+        <form
+          id="form-contatti"
+          class="mt-10 grid gap-6 sm:grid-cols-2"
+          method="POST"
+          action={site.formEndpoint || undefined}
+          data-email={c.email}
+        >
+          <div>
+            <label for="nome" class="mb-2 block text-sm font-medium text-notte-900">Nome e cognome *</label>
+            <input id="nome" name="nome" type="text" required autocomplete="name" class="campo" />
+          </div>
+          <div>
+            <label for="telefono" class="mb-2 block text-sm font-medium text-notte-900">Telefono</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" class="campo" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="email" class="mb-2 block text-sm font-medium text-notte-900">Email *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" class="campo" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="tema" class="mb-2 block text-sm font-medium text-notte-900">Area di interesse</label>
+            <select id="tema" name="tema" class="campo">
+              <option value="">Seleziona un’area</option>
+              {aree.map((a) => <option value={a.titolo}>{a.titolo}</option>)}
+              <option value="Altro">Altro</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="messaggio" class="mb-2 block text-sm font-medium text-notte-900">Descrivi brevemente la tua situazione *</label>
+            <textarea id="messaggio" name="messaggio" rows="6" required class="campo"></textarea>
+            <p class="mt-2 text-xs text-slate-500">Evita di inserire dati sanitari o altri dati particolari non necessari: potrai fornirli durante il colloquio.</p>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="flex items-start gap-3 text-sm text-slate-600">
+              <input type="checkbox" name="privacy" required class="mt-1 h-4 w-4 accent-notte-800" />
+              <span>Ho letto l’<a href="/privacy-policy" class="underline hover:text-notte-900">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span>
+            </label>
+          </div>
+          <!-- campo anti-spam nascosto -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <div class="sm:col-span-2">
+            <button type="submit" class="btn-notte px-10">Invia la richiesta</button>
+            <p id="esito" class="mt-4 text-sm" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- RECAPITI -->
+      <aside class="space-y-8">
+        <div class="bg-notte-900 p-8 text-slate-300">
+          <p class="font-serif text-2xl text-white">{site.nome}</p>
+          <ul class="mt-6 space-y-5 text-sm">
+            <li class="flex gap-4">
+              <Icona nome="luogo" class="h-5 w-5 flex-none text-oro-400" />
+              <span>{c.indirizzo}<br />{c.cap} {c.citta} ({c.provincia})</span>
+            </li>
+            <li class="flex gap-4">
+              <Icona nome="telefono" class="h-5 w-5 flex-none text-oro-400" />
+              <a href={`tel:${c.telefono.replace(/[^+\d]/g, '')}`} class="hover:text-white">{c.telefono}</a>
+            </li>
+            <li class="flex gap-4">
+              <Icona nome="email" class="h-5 w-5 flex-none text-oro-400" />
+              <span>
+                <a href={`mailto:${c.email}`} class="hover:text-white">{c.email}</a><br />
+                <span class="text-slate-400">PEC: {c.pec}</span>
+              </span>
+            </li>
+            <li class="flex gap-4">
+              <Icona nome="orologio" class="h-5 w-5 flex-none text-oro-400" />
+              <span>{c.orari}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Informazioni professionali obbligatorie (art. 17 CDF) -->
+        <div class="border border-slate-200 p-6">
+          <p class="occhiello">Informazioni professionali</p>
+          <dl class="mt-5 space-y-2 text-sm">
+            <div><dt class="font-semibold text-notte-900">Professionista</dt><dd>{site.avvocato}</dd></div>
+            <div><dt class="font-semibold text-notte-900">Ordine di appartenenza</dt><dd>{d.ordine}</dd></div>
+            <div><dt class="font-semibold text-notte-900">Partita IVA</dt><dd>{d.piva}</dd></div>        
+          </dl>
+          <p class="mt-5 text-xs leading-relaxed text-slate-500">
+            Informazioni rese ai sensi dell’art. 17 del Codice Deontologico Forense e dell’art. 12 della L. 247/2012.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MAPPA (caricata solo su consenso, per non installare cookie di terze parti) -->
+  <section class="bg-avorio">
+    <div id="mappa" class="relative h-[420px] w-full" data-src={urlMappa}>
+      <div class="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
+        <Icona nome="luogo" class="h-10 w-10 text-oro-500" />
+        <p class="font-serif text-2xl text-notte-900">{c.indirizzo}, {c.citta}</p>
+        <p class="max-w-md text-sm text-slate-600">
+          La mappa è fornita da Google Maps, che può impostare cookie di terze parti. Viene caricata solo su tua richiesta.
+        </p>
+        <button id="carica-mappa" type="button" class="btn-notte">Mostra la mappa</button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Preseleziona l'area se si arriva da una pagina tematica (?tema=...)
+  const tema = new URLSearchParams(location.search).get('tema');
+  const select = document.getElementById('tema') as HTMLSelectElement | null;
+  if (tema && select) select.value = tema;
+
+  // Mappa su consenso
+  document.getElementById('carica-mappa')?.addEventListener('click', () => {
+    const box = document.getElementById('mappa');
+    if (!box) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = box.dataset.src ?? '';
+    iframe.title = 'Mappa dello studio';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.className = 'h-full w-full border-0';
+    box.replaceChildren(iframe);
+  });
+
+  // Invio modulo: con endpoint configurato invia via fetch, altrimenti apre il client di posta
+  const form = document.getElementById('form-contatti') as HTMLFormElement | null;
+  const esito = document.getElementById('esito');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dati = new FormData(form);
+    if ((dati.get('_gotcha') as string)?.length) return;
+
+    if (form.getAttribute('action')) {
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: dati, headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error();
+        form.reset();
+        if (esito) {
+          esito.className = 'mt-4 text-sm text-green-700';
+          esito.textContent = 'Grazie, la richiesta è stata inviata. Sarai ricontattato al più presto.';
+        }
+      } catch {
+        if (esito) {
+          esito.className = 'mt-4 text-sm text-red-700';
+          esito.textContent = 'Si è verificato un errore. Riprova o contatta lo studio telefonicamente.';
+        }
+      }
+      return;
+    }
+
+    const corpo = `Nome: ${dati.get('nome')}\nTelefono: ${dati.get('telefono')}\nEmail: ${dati.get('email')}\nArea: ${dati.get('tema')}\n\n${dati.get('messaggio')}`;
+    const oggetto = `Richiesta di consulenza${dati.get('tema') ? ' — ' + dati.get('tema') : ''}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(corpo)}`;
+  });
+</script>
