@@ -93,21 +93,31 @@ const puntiDiForza = [
         <div class="filetto"></div>
       </div>
 
-      <div class="mt-14 grid gap-px overflow-hidden border border-slate-200 bg-slate-200 md:grid-cols-2">
+      <div class="mt-14 grid gap-px overflow-hidden border border-slate-200 bg-slate-200 sm:grid-cols-2 xl:grid-cols-4">
         {
           aree.map((a) => (
-            <a href={`/aree-di-attivita/${a.slug}`} class="group flex flex-col bg-white p-8 transition-colors hover:bg-avorio md:p-10">
+            <a href={`/aree-di-attivita/${a.slug}`} class="group flex flex-col bg-white p-8 transition-colors hover:bg-avorio">
               <span class="flex h-14 w-14 items-center justify-center rounded-full border border-oro-500/40 text-oro-600 transition-colors group-hover:bg-notte-900 group-hover:text-oro-300">
                 <Icona nome={a.icona} class="h-7 w-7" />
               </span>
-              <h3 class="mt-6 text-2xl font-semibold">{a.titolo}</h3>
-              <p class="mt-2 text-sm text-slate-600">{a.sottotitolo}</p>
+              <h3 class="mt-6 text-2xl leading-tight font-semibold">{a.titolo}</h3>
+              <p class="mt-2 flex-1 text-sm text-slate-600">{a.sottotitolo}</p>
               <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-notte-800 group-hover:text-oro-600">
-                Scopri di più <Icona nome="freccia" class="h-4 w-4" />
+                Approfondisci <Icona nome="freccia" class="h-4 w-4" />
               </span>
             </a>
           ))
         }
+        <a href="/contatti#modulo" class="group flex flex-col justify-between bg-notte-900 p-8 text-white transition-colors hover:bg-notte-800">
+          <div>
+            <p class="text-xs font-semibold tracking-[0.2em] text-oro-400 uppercase">Il tuo caso</p>
+            <h3 class="mt-4 text-2xl leading-tight font-semibold text-white">Non trovi la tua questione?</h3>
+            <p class="mt-2 text-sm text-slate-300">Descrivila allo studio: valuteremo insieme come procedere.</p>
+          </div>
+          <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-oro-300">
+            Richiedi una consulenza <Icona nome="freccia" class="h-4 w-4" />
+          </span>
+        </a>
       </div>
     </div>
   </section>

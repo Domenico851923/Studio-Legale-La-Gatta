@@ -1,8 +1,18 @@
 ---
 import { site, navigazione } from '../data/site';
 import { aree } from '../data/aree';
+import QrCode from './QrCode.astro';
+import Icona from './Icona.astro';
 const { contatti: c, deontologia: d } = site;
 const anno = new Date().getFullYear();
+// Riga informativa: mostra solo i dati compilati in src/data/site.ts
+const datiLegali = [
+  `© ${anno} ${site.nome}`,
+  d.ordine && `Iscritto all’${d.ordine}`,
+  d.piva && `P.IVA ${d.piva}`,
+  d.codiceFiscale && `C.F. ${d.codiceFiscale}`,
+  d.polizzaCompagnia && `Polizza RC professionale ${d.polizzaCompagnia}${d.polizzaNumero ? ` n. ${d.polizzaNumero}` : ''}`,
+].filter(Boolean);
 ---
 
 <footer class="bg-notte-950 text-slate-300">
@@ -37,17 +47,23 @@ const anno = new Date().getFullYear();
         <p>Tel. <a href={`tel:${c.telefono.replace(/[^+\d]/g, '')}`} class="hover:text-white">{c.telefono}</a></p>
         <p><a href={`mailto:${c.email}`} class="hover:text-white">{c.email}</a></p>
         <p>PEC: {c.pec}</p>
+        <p>
+          <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-oro-300 hover:text-white">
+            <Icona nome="whatsapp" class="h-4 w-4" /> WhatsApp
+          </a>
+        </p>
       </address>
+      <div class="mt-6 flex items-center gap-4">
+        <QrCode class="h-20 w-20 flex-none rounded-sm bg-white p-1" />
+        <p class="text-xs leading-relaxed text-slate-500">Inquadra il codice per aprire il sito dello studio dal telefono.</p>
+      </div>
     </div>
   </div>
 
   <!-- Informazioni obbligatorie (art. 17 Codice Deontologico Forense) -->
   <div class="border-t border-white/10">
     <div class="container-sito py-6 text-xs leading-relaxed text-slate-500">
-      <p>
-        © {anno} {site.nome} · Iscritto all’{d.ordine} · P.IVA {d.piva} · C.F. {d.codiceFiscale} ·
-        Polizza RC professionale {d.polizzaCompagnia} n. {d.polizzaNumero}
-      </p>
+      <p>{datiLegali.join(' · ')}</p>
       <p class="mt-2">
         Le informazioni contenute nel sito hanno carattere generale e non costituiscono parere legale. Il sito è redatto
         nel rispetto degli artt. 17 e 35 del Codice Deontologico Forense.

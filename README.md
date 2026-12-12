@@ -12,10 +12,9 @@ Astro 7 + Tailwind CSS 4. Sito statico, ottimizzato per la SEO (sitemap, dati st
 
 ## Da completare prima della pubblicazione
 
-1. **`src/data/site.ts`** — indirizzo, telefono, email, PEC, Ordine, P.IVA, C.F., polizza RC (tutti i valori tra `[parentesi quadre]`).
+1. **`src/data/site.ts`** — completare i dati ancora vuoti (data di iscrizione, C.F., polizza RC: compagnia, numero, massimale). I campi vuoti non vengono mostrati. Il numero WhatsApp è nel campo `whatsapp`.
 2. **Foto** — copiare la foto in `public/images/` e impostare `foto: '/images/nome-file.jpg'` in `site.ts`.
-3. **Chi Sono** — completare formazione e presentazione in `src/pages/chi-sono.astro`.
-4. **Dominio** — sostituire `https://www.avvocatolagatta.it` in `astro.config.mjs` e `public/robots.txt`.
+4. **Dominio** — l'URL del sito è nella costante `SITE_URL` in `astro.config.mjs` (oggi `https://studio-legale-la-gatta.vercel.app`). Cambiandola si aggiornano automaticamente sitemap, robots.txt, link canonici e QR code.
 5. **Modulo contatti** — impostare `formEndpoint` in `site.ts` (es. Formspree). Finché è vuoto il modulo apre il client di posta.
 6. **Privacy policy** — verificare il testo in `src/pages/privacy-policy.astro`.
 
@@ -37,5 +36,7 @@ bozza: false
 Testo dell'articolo in Markdown…
 ```
 
-`categoria` deve essere una delle quattro aree: `Diritto di Famiglia e Successioni`, `Responsabilità Civile e Risarcimento Danni`, `Contrattualistica e Recupero Crediti`, `Diritto Immobiliare e Condominiale`.
+`categoria` deve essere una delle sette aree: `Responsabilità Civile e Risarcimento Danni`, `Contrattualistica e Consulenza Aziendale`, `Obbligazioni e Diritti Reali`, `Aste Immobiliari`, `Tutela del Patrimonio`, `Recupero Crediti`, `Diritto di Famiglia e Successioni`.
+
+Le aree di attività (testi, servizi, FAQ, ordine) si modificano in `src/data/aree.ts`.
 L'articolo compare automaticamente nel blog, in home (ultimi 3) e nella pagina dell'area corrispondente.

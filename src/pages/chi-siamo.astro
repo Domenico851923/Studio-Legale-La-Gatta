@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import IntestazionePagina from '../components/IntestazionePagina.astro';
+import BoxConsulenza from '../components/BoxConsulenza.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  titolo="Chi Siamo"
+  descrizione={`${site.nome}: un rapporto diretto e trasparente con gli assistiti, strategie legali su misura nel diritto civile. Sedi a Napoli e Milano.`}
+>
+  <IntestazionePagina
+    occhiello="Lo Studio"
+    titolo="Chi Siamo"
+    sottotitolo="Ogni strategia nasce da una visione precisa: tutelare le persone, i loro diritti e i loro interessi economici."
+    briciole={[{ label: 'Chi Siamo' }]}
+  />
+
+  <section class="py-20 md:py-24">
+    <div class="container-sito">
+      <div
+        class="prose prose-lg prose-slate mx-auto max-w-3xl prose-headings:font-serif prose-headings:font-semibold prose-headings:text-notte-900 prose-h2:text-3xl prose-strong:text-notte-900"
+      >
+        <p>
+          Abbiamo scelto di impostare la nostra attività su un rapporto diretto, trasparente e mirato con i nostri
+          assistiti, lontano da logiche standardizzate o da una gestione legata ai numeri e al volume delle pratiche.
+        </p>
+        <p>
+          Nel diritto civile non esistono soluzioni valide per tutti: ogni controversia o operazione coinvolge
+          patrimoni, rapporti contrattuali, equilibri societari o posizioni familiari che richiedono un’analisi attenta
+          e una direzione chiara. Per questo concepiamo la tutela legale come <strong>un abito cucito a mano</strong>,
+          progettato su misura intorno alle reali esigenze dell’assistito e agli obiettivi concreti da raggiungere.
+        </p>
+        <p>
+          Lo Studio è composto da professionisti che esercitano la professione forense con passione, rigore tecnico e
+          attenzione ai dettagli, condividendo l’idea che assistere una persona o un’impresa significhi costruire
+          percorsi mirati, tanto nella prevenzione di un conflitto quanto nella gestione del contenzioso stragiudiziale
+          e giudiziale.
+        </p>
+        <p>
+          Ogni incarico prende avvio dallo studio approfondito dei fatti e dalla definizione di una
+          <strong>strategia legale e patrimoniale</strong> precisa. Chi si rivolge a noi trova un ascolto reale, privo
+          di filtri impersonali o passaggi automatici, e viene accompagnato passo dopo passo lungo tutto l’iter.
+        </p>
+        <p>
+          L’analisi della documentazione, l’inquadramento giuridico e la valutazione dei profili economici vengono
+          curati dai nostri professionisti, ma
+          <strong>ogni singolo atto e ogni scelta strategica vengono personalmente supervisionati dall’Avv. Domenico La Gatta</strong>,
+          a garanzia di coerenza, qualità e piena assunzione di responsabilità sull’incarico.
+        </p>
+        <p>
+          Quando una vicenda presenta profili interdisciplinari o richiede competenze specifiche in rami complementari —
+          come il <strong>diritto amministrativo, il diritto del lavoro o il diritto penale</strong> — oltre a perizie e
+          valutazioni contabili, ci avvaliamo della collaborazione di professionisti con specifica competenza nella materia, mantenendo
+          comunque un punto di riferimento unitario per l’assistito.
+        </p>
+        <p>
+          Proprio per garantire questo livello di cura, il numero degli incarichi viene calibrato in modo da assicurare
+          a ciascuno un approfondimento reale. La nostra crescita si misura sulla solidità del lavoro svolto e
+          sull’utilità concreta dei risultati ottenuti, non sulla quantità di fascicoli aperti.
+        </p>
+
+        <h2>Il metodo e le sedi</h2>
+        <p>
+          Scegliere un perimetro preciso significa definire con chiarezza cosa si fa e come lo si fa. Concentriamo
+          l’attività sul diritto civile e sulla tutela degli interessi economici e patrimoniali, evitando una
+          generalizzazione dispersiva.
+        </p>
+        <p>
+          Con sedi a <strong>Napoli e Milano</strong>, seguiamo privati, famiglie, imprese e amministratori su tutto il
+          territorio nazionale, coordinando ogni fase con precisione e attivando sinergie mirate quando la complessità
+          del caso lo richiede. Tra le principali aree di intervento rientrano, in particolare, responsabilità civile,
+          obbligazioni e contratti. Perché, prima dei numeri, contano le persone, i loro diritti e il valore di ciò che
+          va tutelato.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20">
+    <div class="container-sito"><BoxConsulenza /></div>
+  </section>
+</Base>

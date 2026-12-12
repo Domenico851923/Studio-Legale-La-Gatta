@@ -8,20 +8,22 @@ export const site = {
   avvocato: 'Avv. Domenico La Gatta',
   titoloBreve: 'Avv. Domenico La Gatta',
   descrizione:
-    'Studio Legale Avv. Domenico La Gatta: assistenza in diritto civile — famiglia e successioni, responsabilità civile e risarcimento danni, contratti e recupero crediti, diritto immobiliare e condominiale.',
+    'Studio Legale Avv. Domenico La Gatta: assistenza in diritto civile — responsabilità civile e risarcimento danni, contratti e consulenza aziendale, obbligazioni e diritti reali, aste immobiliari, tutela del patrimonio, recupero crediti, famiglia e successioni. Sedi a Napoli e Milano.',
 
   // Foto dell'avvocato: inserire il file in /public/images/ e indicare il percorso,
   // es. '/images/avv-domenico-la-gatta.jpg'. Con null viene mostrato un segnaposto elegante.
   foto: null as string | null,
 
   contatti: {
-    indirizzo: '[Via G. Porzio n.4 Centro Direzionale]',
-    cap: '[80143]',
-    citta: '[Napoli]',
-    provincia: '[NA]',
-    telefono: '[+39 3314515482]',
-    email: '[info.studiolegaledlg@gmail.com]',
-    pec: '[studiolegale.lagatta@pec.it]',
+    indirizzo: 'Via G. Porzio n. 4, Centro Direzionale',
+    cap: '80143',
+    citta: 'Napoli',
+    provincia: 'NA',
+    telefono: '+39 331 451 5482',
+    email: 'info.studiolegaledlg@gmail.com',
+    pec: 'studiolegale.lagatta@pec.it',
+    // Numero WhatsApp in formato internazionale senza + né spazi (usato per https://wa.me/...)
+    whatsapp: '393314515482',
     orari: 'Lun – Ven, 9:00 – 13:00 / 15:00 – 19:00 · su appuntamento',
   },
 
@@ -41,12 +43,12 @@ export const site = {
   formEndpoint: '',
 
   // Query testuale per la mappa (Google Maps). Caricata solo dopo il consenso dell’utente.
-  mappaQuery: '[Via G. Porzio n. 4 Napoli]',
+  mappaQuery: 'Via G. Porzio 4, Centro Direzionale, Napoli',
 } as const;
 
 export const navigazione = [
   { href: '/', label: 'Home' },
-  { href: '/chi-sono', label: 'Chi Sono' },
+  { href: '/chi-siamo', label: 'Chi Siamo' },
   { href: '/aree-di-attivita', label: 'Aree di Attività' },
   { href: '/blog', label: 'Giurisprudenza' },
   { href: '/contatti', label: 'Contatti' },

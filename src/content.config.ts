@@ -16,10 +16,13 @@ const blog = defineCollection({
     sentenza: z.string(),
     /** Deve corrispondere a una delle aree di attività */
     categoria: z.enum([
-      'Diritto di Famiglia e Successioni',
       'Responsabilità Civile e Risarcimento Danni',
-      'Contrattualistica e Recupero Crediti',
-      'Diritto Immobiliare e Condominiale',
+      'Contrattualistica e Consulenza Aziendale',
+      'Obbligazioni e Diritti Reali',
+      'Aste Immobiliari',
+      'Tutela del Patrimonio',
+      'Recupero Crediti',
+      'Diritto di Famiglia e Successioni',
     ]),
     tag: z.array(z.string()).default([]),
     bozza: z.boolean().default(false),

@@ -1,0 +1,19 @@
+---
+import QRCode from 'qrcode';
+
+interface Props {
+  /** URL codificato; per default l'URL del sito definito in astro.config.mjs */
+  url?: string;
+  class?: string;
+  scuro?: string;
+  chiaro?: string;
+}
+const { url = Astro.site?.toString() ?? '', class: classe = 'h-32 w-32', scuro = '#0f1c2e', chiaro = '#ffffff' } = Astro.props;
+
+// Generato in fase di build: nessuna libreria caricata nel browser
+const svg = await QRCode.toString(url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: scuro, light: chiaro } });
+---
+
+<figure class:list={['inline-block', classe]} role="img" aria-label={`QR code del sito: ${url}`}>
+  <Fragment set:html={svg.replace('<svg ', '<svg class="h-full w-full" ')} />
+</figure>

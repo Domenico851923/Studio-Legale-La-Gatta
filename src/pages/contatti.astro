@@ -4,6 +4,7 @@ import IntestazionePagina from '../components/IntestazionePagina.astro';
 import Icona from '../components/Icona.astro';
 import { site } from '../data/site';
 import { aree } from '../data/aree';
+import QrCode from '../components/QrCode.astro';
 
 const { contatti: c, deontologia: d } = site;
 const urlMappa = `https://maps.google.com/maps?q=${encodeURIComponent(site.mappaQuery)}&z=16&output=embed`;
@@ -92,10 +93,31 @@ const urlMappa = `https://maps.google.com/maps?q=${encodeURIComponent(site.mappa
               </span>
             </li>
             <li class="flex gap-4">
+              <Icona nome="whatsapp" class="h-5 w-5 flex-none text-oro-400" />
+              <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp: {c.telefono}</a>
+            </li>
+            <li class="flex gap-4">
               <Icona nome="orologio" class="h-5 w-5 flex-none text-oro-400" />
               <span>{c.orari}</span>
             </li>
           </ul>
+        </div>
+
+        <a
+          href={`https://wa.me/${c.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-oro w-full"
+        >
+          <Icona nome="whatsapp" class="h-5 w-5" /> Scrivi su WhatsApp
+        </a>
+
+        <div class="flex items-center gap-6 border border-slate-200 p-6">
+          <QrCode class="h-28 w-28 flex-none" />
+          <div>
+            <p class="occhiello">Il sito sul tuo telefono</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Inquadra il QR code per aprire il sito e avere sempre a portata di mano i contatti dello studio.</p>
+          </div>
         </div>
 
         <!-- Informazioni professionali obbligatorie (art. 17 CDF) -->

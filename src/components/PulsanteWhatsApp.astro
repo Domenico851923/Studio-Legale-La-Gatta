@@ -1,0 +1,17 @@
+---
+import Icona from './Icona.astro';
+import { site } from '../data/site';
+const link = `https://wa.me/${site.contatti.whatsapp}`;
+---
+
+<!-- Pulsante WhatsApp fisso, visibile su tutte le pagine -->
+<a
+  href={link}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed right-5 bottom-5 z-40 flex items-center gap-2 rounded-full bg-notte-900 py-3 pr-5 pl-4 text-sm font-semibold text-white shadow-xl shadow-notte-950/30 ring-1 ring-oro-500/60 transition-colors hover:bg-notte-700"
+  aria-label={`Scrivi allo studio su WhatsApp (${site.contatti.telefono})`}
+>
+  <Icona nome="whatsapp" class="h-6 w-6 text-oro-300" />
+  <span class="hidden sm:inline">Scrivici su WhatsApp</span>
+</a>
