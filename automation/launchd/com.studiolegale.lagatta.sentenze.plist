@@ -13,11 +13,11 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/domenicolagatta/Desktop/Sito/automation/run-daily.sh</string>
+    <string>/Users/domenicolagatta/Sites/Sito/automation/run-daily.sh</string>
   </array>
 
   <key>WorkingDirectory</key>
-  <string>/Users/domenicolagatta/Desktop/Sito</string>
+  <string>/Users/domenicolagatta/Sites/Sito</string>
 
   <key>EnvironmentVariables</key>
   <dict>
@@ -41,8 +41,8 @@
   <string>Background</string>
 
   <key>StandardOutPath</key>
-  <string>/Users/domenicolagatta/Desktop/Sito/automation/launchd.log</string>
+  <string>/Users/domenicolagatta/Sites/Sito/automation/launchd.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/domenicolagatta/Desktop/Sito/automation/launchd.log</string>
+  <string>/Users/domenicolagatta/Sites/Sito/automation/launchd.log</string>
 </dict>
 </plist>

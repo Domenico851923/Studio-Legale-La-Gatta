@@ -31,7 +31,7 @@ notifica di macOS. Lo storico sintetico di tutte le esecuzioni è in `automation
 ## Test manuale (senza pubblicare)
 
 ```bash
-cd ~/Desktop/Sito && automation/run-daily.sh --force --no-push
+cd ~/Sites/Sito && automation/run-daily.sh --force --no-push
 ```
 
 - `--force` ignora il controllo “già eseguito oggi”;
@@ -51,7 +51,7 @@ Il file `automation/launchd/com.studiolegale.lagatta.sentenze.plist` **non è at
 riuscito:
 
 ```bash
-cp ~/Desktop/Sito/automation/launchd/com.studiolegale.lagatta.sentenze.plist ~/Library/LaunchAgents/
+cp ~/Sites/Sito/automation/launchd/com.studiolegale.lagatta.sentenze.plist ~/Library/LaunchAgents/
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.studiolegale.lagatta.sentenze.plist
 ```
 
@@ -67,10 +67,9 @@ Lo script aspetta fino a 5 minuti che la rete sia disponibile.
   rm ~/Library/LaunchAgents/com.studiolegale.lagatta.sentenze.plist
   ```
 
-**Permesso per la Scrivania.** macOS protegge la cartella Scrivania: se in `automation/launchd.log` compare
-“Operation not permitted”, apri *Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco*,
-premi **+**, premi `Cmd+Maiusc+G`, scrivi `/bin/bash` e aggiungilo. In alternativa sposta il progetto fuori dalla
-Scrivania (es. `~/Sites/Sito`) e aggiorna i percorsi nel file `.plist`.
+**Posizione del progetto.** Il progetto si trova in `~/Sites/Sito` e non sulla Scrivania: macOS protegge Scrivania,
+Documenti e Download e impedirebbe a launchd di avviare lo script (“Operation not permitted”). Se sposti il progetto,
+aggiorna i percorsi nel file `.plist` e ricaricalo.
 
 ## Opzioni
 
