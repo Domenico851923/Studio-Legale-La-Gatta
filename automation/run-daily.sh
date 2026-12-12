@@ -120,7 +120,7 @@ PROMPT_FILE="$(mktemp -t articolo-prompt)"
 MODELLO_ARGS=()
 [[ -n "${CLAUDE_MODEL:-}" ]] && MODELLO_ARGS=(--model "$CLAUDE_MODEL")
 
-STRUMENTI="Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(npm run build),Bash(node automation/stato-aree.mjs),Bash(node automation/fonti.mjs:*),Bash(ls:*),Bash(wc:*),Bash(cat:*),Bash(head:*)"
+STRUMENTI="Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(npm run build),Bash(node automation/stato-aree.mjs),Bash(node automation/fonti.mjs:*),Bash(ls:*),Bash(wc:*),Bash(cat:*),Bash(head:*),Bash(curl:*)"
 
 RISPOSTA_FILE="$(mktemp -t articolo-risposta)"
 "$CLAUDE_BIN" -p \

@@ -21,7 +21,8 @@ di `automation/editorial-guidelines.md`.
    Se per l'area più indietro non c'è nulla di adatto, valuta le aree successive nell'ordine indicato oppure scrivi
    una guida pratica su un istituto chiave dell'area più indietro, come previsto dalle linee guida.
 3. **Verifica** gli estremi della pronuncia scelta su una fonte primaria (scheda della Corte di Cassazione,
-   SentenzeWeb) o, se non è possibile, su più fonti concordanti. Se gli estremi non sono verificabili, scarta il
+   SentenzeWeb) o, se non è possibile, su più fonti concordanti. Se WebFetch non riesce ad aprire una pagina,
+   puoi usare `curl` in sola lettura (`curl -sL --max-time 30 "<url>"`), senza inviare dati né scrivere file. Se gli estremi non sono verificabili, scarta il
    candidato e passa al successivo. Non inventare mai numeri, sezioni, date, fatti o massime.
 4. **Scrivi l'articolo** in modo interamente originale (mai copiare o parafrasare le fonti) e salvalo in
    `src/content/blog/<slug>.md`, rispettando: frontmatter completo, `titoloSeo` entro 60 caratteri,

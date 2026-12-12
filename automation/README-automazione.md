@@ -84,5 +84,5 @@ Scrivania (es. `~/Sites/Sito`) e aggiorna i percorsi nel file `.plist`.
 ## Permessi concessi a Claude
 
 `claude -p` gira in modalità non interattiva con permessi limitati: lettura e scrittura dei file del progetto,
-ricerca e lettura di pagine web (per verificare le pronunce), `npm run build` e gli script di `automation/`.
+ricerca e lettura di pagine web, anche con `curl` in sola lettura (per verificare le pronunce su SentenzeWeb e sulle altre fonti primarie), `npm run build` e gli script di `automation/`.
 **Git è vietato a Claude**: commit e push li fa lo script solo dopo i controlli.
