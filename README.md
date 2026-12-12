@@ -56,3 +56,5 @@ La cartella `automation/` contiene l'occorrente per la redazione automatica degl
 | `processed.json` | Registro dei casi già trattati, per non elaborare due volte la stessa pronuncia |
 | `stato-aree.mjs` | `node automation/stato-aree.mjs`: articoli e ultimo aggiornamento per ciascuna delle 7 aree |
 | `fonti.mjs` | `node automation/fonti.mjs --verifica` controlla le fonti; senza opzioni elenca i candidati non trattati |
+| `fetch-candidates.mjs` | Salva in `candidates.json` i candidati nuovi e lo stato delle 7 aree |
+| `run-daily.sh` | Esecuzione giornaliera con `claude -p`, build, commit e push: istruzioni in `automation/README-automazione.md` |

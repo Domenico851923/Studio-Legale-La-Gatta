@@ -4,3 +4,11 @@ node_modules/
 .env
 .env.production
 .DS_Store
+
+# Automazione editoriale: file di lavoro locali
+automation/candidates.json
+automation/last-run.txt
+automation/last-run.log
+automation/run-history.log
+automation/launchd.log
+automation/.run.lock/

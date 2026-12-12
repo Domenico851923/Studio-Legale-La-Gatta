@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Avvia automation/run-daily.sh all'accesso al Mac (accensione o login).
+  Lo script esce subito se ha già girato oggi, quindi più accessi nello stesso giorno non creano doppioni.
+  NON è attivo finché non lo installi: vedi automation/README-automazione.md, sezione "Avvio automatico".
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.studiolegale.lagatta.sentenze</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/domenicolagatta/Desktop/Sito/automation/run-daily.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/domenicolagatta/Desktop/Sito</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/Users/domenicolagatta/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>/Users/domenicolagatta</string>
+    <key>LANG</key>
+    <string>it_IT.UTF-8</string>
+  </dict>
+
+  <!-- Esegui al caricamento, cioè a ogni accesso dell'utente -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Non riavviare in caso di uscita: un tentativo per accesso -->
+  <key>KeepAlive</key>
+  <false/>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+
+  <key>StandardOutPath</key>
+  <string>/Users/domenicolagatta/Desktop/Sito/automation/launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/domenicolagatta/Desktop/Sito/automation/launchd.log</string>
+</dict>
+</plist>
