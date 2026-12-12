@@ -8,7 +8,6 @@ import CardArticolo from '../../components/CardArticolo.astro';
 import { articoliPubblicati } from '../../utils/blog';
 import { areaPerTitolo } from '../../data/aree';
 import { formattaData } from '../../utils/date';
-import { site } from '../../data/site';
 
 export const getStaticPaths = (async () => {
   const articoli = await articoliPubblicati();
@@ -27,8 +26,9 @@ const articoloLd = {
   headline: titolo,
   description: descrizione,
   datePublished: data.toISOString(),
-  author: { '@type': 'Person', name: 'Domenico La Gatta', jobTitle: 'Avvocato' },
-  publisher: { '@type': 'Organization', name: site.nome },
+  author: { '@type': 'Person', '@id': new URL('/#avvocato', Astro.site).toString(), name: 'Avv. Domenico La Gatta' },
+  publisher: { '@id': new URL('/#studio', Astro.site).toString() },
+  mainEntityOfPage: new URL(`/blog/${articolo.id}/`, Astro.site).toString(),
   about: sentenza,
   articleSection: categoria,
   keywords: tag.join(', '),

@@ -7,8 +7,10 @@ export const site = {
   nome: 'Studio Legale Avv. Domenico La Gatta',
   avvocato: 'Avv. Domenico La Gatta',
   titoloBreve: 'Avv. Domenico La Gatta',
+  // Nome con cui il sito deve comparire su Google (titolo, og:site_name, dati strutturati)
+  nomeSeo: 'Avv. Domenico La Gatta',
   descrizione:
-    'Studio Legale Avv. Domenico La Gatta: assistenza in diritto civile — responsabilità civile e risarcimento danni, contratti e consulenza aziendale, obbligazioni e diritti reali, aste immobiliari, tutela del patrimonio, recupero crediti, famiglia e successioni. Sedi a Napoli e Milano.',
+    "Studio Legale dell'Avv. Domenico La Gatta (Avvocato La Gatta). Consulenza preventiva e difesa in giudizio in diritto civile per privati, famiglie e imprese, con metodo rigoroso e trasparenza.",
 
   // Foto dell'avvocato per la home: copiare il file in public/images/ con questo nome
   // (formato verticale consigliato 4:5, es. 1200×1500 px, JPG ottimizzato sotto i 300 KB).

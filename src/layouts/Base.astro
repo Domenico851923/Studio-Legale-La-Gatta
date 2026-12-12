@@ -11,31 +11,63 @@ interface Props {
   descrizione?: string;
   tipo?: 'website' | 'article';
   jsonLd?: Record<string, unknown>;
+  /** Esclude la pagina dai motori di ricerca (es. 404) */
+  noindex?: boolean;
 }
 
-const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd } = Astro.props;
-const titoloCompleto = titolo ? `${titolo} | ${site.titoloBreve}` : `${site.nome} | Diritto Civile`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd, noindex = false } = Astro.props;
 
-const schemaStudio = {
+// Home: "Avv. Domenico La Gatta | Studio Legale Diritto Civile"; altre pagine: "<Pagina> | Avv. Domenico La Gatta"
+const titoloCompleto = titolo ? `${titolo} | ${site.nomeSeo}` : `${site.nomeSeo} | Studio Legale Diritto Civile`;
+const siteUrl = Astro.site!.toString().replace(/\/$/, '');
+const percorso = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replace(/\/$/, '')}/`;
+const canonical = new URL(percorso, Astro.site).toString();
+
+// Dati strutturati Schema.org: sito web + studio legale/avvocato
+const schemaSito = {
   '@context': 'https://schema.org',
-  '@type': 'LegalService',
-  name: site.nome,
-  description: site.descrizione,
-  url: Astro.site?.toString(),
-  telephone: site.contatti.telefono,
-  email: site.contatti.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.contatti.indirizzo,
-    postalCode: site.contatti.cap,
-    addressLocality: site.contatti.citta,
-    addressRegion: site.contatti.provincia,
-    addressCountry: 'IT',
-  },
-  areaServed: 'IT',
-  knowsAbout: ['Diritto civile', ...aree.map((a) => a.titolo)],
-  employee: { '@type': 'Person', name: 'Domenico La Gatta', jobTitle: 'Avvocato' },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: site.nomeSeo,
+      alternateName: ['Avvocato La Gatta', 'Studio Legale Avv. Domenico La Gatta'],
+      url: siteUrl,
+      inLanguage: 'it-IT',
+      publisher: { '@id': `${siteUrl}/#studio` },
+    },
+    {
+      '@type': ['LegalService', 'Attorney'],
+      '@id': `${siteUrl}/#studio`,
+      name: 'Avv. Domenico La Gatta - Studio Legale',
+      alternateName: ['Avvocato La Gatta', 'Studio Legale Avv. Domenico La Gatta'],
+      description: site.descrizione,
+      url: siteUrl,
+      telephone: site.contatti.telefono,
+      email: site.contatti.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.contatti.indirizzo,
+        postalCode: site.contatti.cap,
+        addressLocality: site.contatti.citta,
+        addressRegion: site.contatti.provincia,
+        addressCountry: 'IT',
+      },
+      areaServed: { '@type': 'Country', name: 'Italia' },
+      knowsAbout: ['Diritto Civile', ...aree.map((a) => a.titolo)],
+      founder: { '@id': `${siteUrl}/#avvocato` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#avvocato`,
+      name: 'Domenico La Gatta',
+      honorificPrefix: 'Avv.',
+      jobTitle: 'Avvocato',
+      knowsAbout: 'Diritto Civile',
+      worksFor: { '@id': `${siteUrl}/#studio` },
+      url: siteUrl,
+    },
+  ],
 };
 ---
 
@@ -46,20 +78,24 @@ const schemaStudio = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titoloCompleto}</title>
     <meta name="description" content={descrizione} />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="author" content={site.nomeSeo} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta name="theme-color" content="#0f1c2e" />
 
     <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="it_IT" />
-    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:site_name" content={site.nomeSeo} />
     <meta property="og:title" content={titoloCompleto} />
     <meta property="og:description" content={descrizione} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={titoloCompleto} />
+    <meta name="twitter:description" content={descrizione} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(schemaStudio)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaSito)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="flex min-h-screen flex-col">
