@@ -10,9 +10,10 @@ export const site = {
   descrizione:
     'Studio Legale Avv. Domenico La Gatta: assistenza in diritto civile — responsabilità civile e risarcimento danni, contratti e consulenza aziendale, obbligazioni e diritti reali, aste immobiliari, tutela del patrimonio, recupero crediti, famiglia e successioni. Sedi a Napoli e Milano.',
 
-  // Foto dell'avvocato: inserire il file in /public/images/ e indicare il percorso,
-  // es. '/images/avv-domenico-la-gatta.jpg'. Con null viene mostrato un segnaposto elegante.
-  foto: null as string | null,
+  // Foto dell'avvocato per la home: copiare il file in public/images/ con questo nome
+  // (formato verticale consigliato 4:5, es. 1200×1500 px, JPG ottimizzato sotto i 300 KB).
+  // Finché il file non esiste viene mostrata una cornice decorativa senza testo.
+  foto: '/images/avv-domenico-la-gatta.jpg' as string | null,
 
   contatti: {
     indirizzo: 'Via G. Porzio n. 4, Centro Direzionale',
