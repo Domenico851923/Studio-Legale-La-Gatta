@@ -44,3 +44,15 @@ Testo dell'articolo in Markdown…
 Le aree di attività (testi, servizi, FAQ, ordine) si modificano in `src/data/aree.ts`.
 La build si blocca con un messaggio chiaro se il titolo per Google supera i 60 caratteri o se la meta description non è tra 140 e 155.
 L'articolo compare automaticamente nella sitemap, nel blog, in home (ultimi 3) e nella pagina dell'area corrispondente.
+
+## Automazione editoriale
+
+La cartella `automation/` contiene l'occorrente per la redazione automatica degli articoli:
+
+| File | Uso |
+| --- | --- |
+| `editorial-guidelines.md` | Regole tassative per scegliere, verificare e scrivere ogni articolo |
+| `sources.json` | Fonti (feed RSS e pagina civile della Cassazione) con l'esito dei test |
+| `processed.json` | Registro dei casi già trattati, per non elaborare due volte la stessa pronuncia |
+| `stato-aree.mjs` | `node automation/stato-aree.mjs`: articoli e ultimo aggiornamento per ciascuna delle 7 aree |
+| `fonti.mjs` | `node automation/fonti.mjs --verifica` controlla le fonti; senza opzioni elenca i candidati non trattati |

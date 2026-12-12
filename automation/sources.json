@@ -1,0 +1,218 @@
+{
+  "descrizione": "Fonti per individuare novità giurisprudenziali in diritto civile. Servono SOLO a trovare l'argomento e gli estremi della pronuncia: il testo degli articoli va sempre scritto in modo autonomo (vedi editorial-guidelines.md).",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+  "fonti": [
+    {
+      "id": "cassazione-civile",
+      "nome": "Corte di Cassazione — Giurisprudenza civile (dalla sezione Ultime dalla Corte)",
+      "tipo": "html-cassazione",
+      "url": "https://www.cortedicassazione.it/it/giurisprudenza_civile.page",
+      "primaria": true,
+      "priorita": 1,
+      "aree": [
+        "tutte"
+      ],
+      "note": "Fonte primaria ufficiale, senza feed RSS: si leggono le schede HTML ('card-news') e si tengono le pronunce civili, escluse le sezioni tributaria e lavoro (fuori dalle 7 aree). Circa 15 pronunce recenti; ogni scheda rimanda a civile_dettaglio.page?contentId=... La pagina 'Ultime dalla Corte' (ultime_dalla_corte.page) mostra solo una selezione mista civile/penale/tributaria."
+    },
+    {
+      "id": "andreani-civile",
+      "nome": "AvvocatoAndreani — News giuridiche (tag civile)",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=civile",
+      "priorita": 1,
+      "aree": [
+        "tutte"
+      ],
+      "note": "La pagina indicata (news-giuridiche/feed-rss.php) è un elenco HTML di feed: i feed veri sono news_giuridiche.php con filtro tags. Servito come text/html ma XML valido."
+    },
+    {
+      "id": "andreani-cassazione",
+      "nome": "AvvocatoAndreani — Cassazione",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=cassazione",
+      "priorita": 1,
+      "aree": [
+        "tutte"
+      ],
+      "note": "Contiene anche pronunce penali e tributarie: filtrare per area."
+    },
+    {
+      "id": "andreani-merito",
+      "nome": "AvvocatoAndreani — Giurisprudenza di merito",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=giurisprudenza-di-merito",
+      "priorita": 2,
+      "aree": [
+        "tutte"
+      ]
+    },
+    {
+      "id": "andreani-famiglia",
+      "nome": "AvvocatoAndreani — Famiglia",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=famiglia",
+      "priorita": 2,
+      "aree": [
+        "Diritto di Famiglia e Successioni"
+      ]
+    },
+    {
+      "id": "andreani-successioni",
+      "nome": "AvvocatoAndreani — Successioni",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=successioni",
+      "priorita": 2,
+      "aree": [
+        "Diritto di Famiglia e Successioni",
+        "Tutela del Patrimonio"
+      ]
+    },
+    {
+      "id": "andreani-contratti",
+      "nome": "AvvocatoAndreani — Contratti",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=contratti",
+      "priorita": 2,
+      "aree": [
+        "Contrattualistica e Consulenza Aziendale",
+        "Obbligazioni e Diritti Reali",
+        "Recupero Crediti"
+      ]
+    },
+    {
+      "id": "andreani-condominio",
+      "nome": "AvvocatoAndreani — Condominio",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=condominio",
+      "priorita": 2,
+      "aree": [
+        "Obbligazioni e Diritti Reali"
+      ]
+    },
+    {
+      "id": "andreani-immobili",
+      "nome": "AvvocatoAndreani — Immobili",
+      "tipo": "rss",
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=immobili",
+      "priorita": 3,
+      "aree": [
+        "Aste Immobiliari",
+        "Obbligazioni e Diritti Reali"
+      ],
+      "note": "Aggiornato con minore frequenza."
+    },
+    {
+      "id": "responsabilecivile",
+      "nome": "ResponsabileCivile.it",
+      "tipo": "rss",
+      "url": "https://www.responsabilecivile.it/feed/",
+      "priorita": 1,
+      "aree": [
+        "Responsabilità Civile e Risarcimento Danni"
+      ]
+    },
+    {
+      "id": "diritto-it",
+      "nome": "Diritto.it",
+      "tipo": "rss",
+      "url": "https://www.diritto.it/feed/",
+      "priorita": 2,
+      "aree": [
+        "tutte"
+      ],
+      "note": "Feed generalista (anche penale e amministrativo): filtrare per area."
+    },
+    {
+      "id": "laleggepertutti",
+      "nome": "La Legge per Tutti",
+      "tipo": "rss",
+      "url": "https://www.laleggepertutti.it/feed",
+      "priorita": 3,
+      "aree": [
+        "tutte"
+      ],
+      "note": "Divulgativo: utile soprattutto per capire le domande reali degli utenti (titoli, FAQ). Gli estremi delle pronunce vanno sempre verificati su fonte primaria."
+    },
+    {
+      "id": "filodiritto",
+      "nome": "Filodiritto",
+      "tipo": "rss",
+      "url": "https://www.filodiritto.com/rss.xml",
+      "priorita": 3,
+      "aree": [
+        "tutte"
+      ]
+    },
+    {
+      "id": "sole24ore-norme",
+      "nome": "Il Sole 24 Ore — Norme e tributi",
+      "tipo": "rss",
+      "url": "https://www.ilsole24ore.com/rss/norme-e-tributi.xml",
+      "priorita": 3,
+      "aree": [
+        "tutte"
+      ],
+      "note": "Pochi elementi, prevalentemente fiscali: utile per novità normative."
+    }
+  ],
+  "escluse": [
+    {
+      "url": "https://news.avvocatoandreani.it/news-giuridiche/feed-rss.php",
+      "motivo": "Pagina HTML che elenca i feed, non è un feed: sostituita dai feed news_giuridiche.php?tags=..."
+    },
+    {
+      "url": "https://www.cortedicassazione.it/it/ultime_dalla_corte.page",
+      "motivo": "Raggiungibile, ma in vetrina mostra poche pronunce miste (spesso una sola civile non tributaria): sostituita da giurisprudenza_civile.page, raggiungibile dalla stessa sezione"
+    },
+    {
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=responsabilita-civile",
+      "motivo": "Raggiungibile ma fermo ad agosto 2026"
+    },
+    {
+      "url": "https://news.avvocatoandreani.it/feed/news_giuridiche.php?tags=risarcimento-danni",
+      "motivo": "Feed vuoto"
+    },
+    {
+      "url": "https://www.iusinitinere.it/feed",
+      "motivo": "Raggiungibile ma fermo a luglio 2026"
+    },
+    {
+      "url": "https://www.altalex.com/rss/news",
+      "motivo": "Risponde ma senza elementi"
+    },
+    {
+      "url": "https://www.condominioweb.com/rss/",
+      "motivo": "Accesso bloccato (HTTP 403)"
+    },
+    {
+      "url": "https://www.studiocataldi.it/rss/news.xml",
+      "motivo": "Non trovato (HTTP 404)"
+    },
+    {
+      "url": "https://www.questionegiustizia.it/rss",
+      "motivo": "Non trovato (HTTP 404)"
+    },
+    {
+      "url": "https://www.ridare.it/rss",
+      "motivo": "Non trovato (HTTP 404)"
+    },
+    {
+      "url": "https://www.diritto.it/category/civile/feed/",
+      "motivo": "Feed di categoria vuoto"
+    }
+  ],
+  "fontiPrimariePerVerifica": [
+    {
+      "nome": "Corte di Cassazione — schede delle pronunce civili",
+      "url": "https://www.cortedicassazione.it/it/ultime_dalla_corte.page"
+    },
+    {
+      "nome": "SentenzeWeb (Italgiure) — archivio gratuito delle pronunce di legittimità",
+      "url": "https://www.italgiure.giustizia.it/sncass/"
+    },
+    {
+      "nome": "Normattiva — testi normativi vigenti",
+      "url": "https://www.normattiva.it/"
+    }
+  ]
+}

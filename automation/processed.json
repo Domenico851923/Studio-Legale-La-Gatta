@@ -1,0 +1,26 @@
+{
+  "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
+  "aggiornato": "2026-12-12",
+  "elementi": [
+    {
+      "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
+      "titolo": "Assegno divorzile: il criterio «composito» delle Sezioni Unite",
+      "slug": "assegno-divorzile-sezioni-unite-18287-2018",
+      "categoria": "Diritto di Famiglia e Successioni",
+      "url": null,
+      "titoloFonte": null,
+      "fonte": "redazione",
+      "dataElaborazione": "2026-11-20"
+    },
+    {
+      "estremi": "Cass. civ., Sez. Un., 11 novembre 2008, n. 26972",
+      "titolo": "Danno non patrimoniale: una categoria unitaria",
+      "slug": "danno-non-patrimoniale-sezioni-unite-26972-2008",
+      "categoria": "Responsabilità Civile e Risarcimento Danni",
+      "url": null,
+      "titoloFonte": null,
+      "fonte": "redazione",
+      "dataElaborazione": "2026-12-04"
+    }
+  ]
+}
