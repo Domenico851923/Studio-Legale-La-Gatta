@@ -1,9 +1,10 @@
 ---
 titolo: "Assegno divorzile: il criterio «composito» delle Sezioni Unite"
 titoloSeo: "Assegno divorzile: Cass. SU n. 18287/2018"
-descrizione: "Con la sentenza n. 18287/2018 le Sezioni Unite hanno superato il riferimento al tenore di vita matrimoniale, riconoscendo all'assegno divorzile una funzione assistenziale e, insieme, compensativo-perequativa."
+descrizione: "Le Sezioni Unite superano il tenore di vita: l'assegno divorzile ha funzione assistenziale e compensativa e valorizza il contributo dato alla famiglia."
 descrizioneSeo: "Assegno divorzile: con la sentenza n. 18287/2018 le Sezioni Unite adottano il criterio composito, con funzione assistenziale e compensativo-perequativa."
 data: 2026-11-20
+aggiornato: 2026-12-12
 immagine: "../../assets/aree/diritto-di-famiglia-e-successioni.webp"
 immagineAlt: "Le sagome di una famiglia in oro su fondo blu notte, simbolo del diritto di famiglia, per l'articolo sull'assegno divorzile"
 sentenza: "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287"
@@ -11,38 +12,69 @@ categoria: "Diritto di Famiglia e Successioni"
 tag: ["assegno divorzile", "divorzio", "Sezioni Unite"]
 ---
 
-## Il contrasto giurisprudenziale
+Dopo il divorzio, l'ex coniuge economicamente più debole ha diritto a un assegno? E in che misura? Dal 2018 la risposta non dipende più dal tenore di vita goduto durante il matrimonio, ma da una valutazione complessiva che tiene conto delle condizioni economiche di entrambi, delle scelte compiute insieme e del contributo che ciascuno ha dato alla famiglia. È il **criterio composito** fissato dalle Sezioni Unite della Corte di Cassazione.
 
-Per quasi trent'anni la giurisprudenza ha valutato l'adeguatezza dei mezzi dell'ex coniuge richiedente — presupposto dell'assegno previsto dall'**art. 5, comma 6, della legge n. 898/1970** — confrontandola con il **tenore di vita goduto in costanza di matrimonio**.
+## Il caso concreto
 
-Nel 2017 la Prima Sezione civile (sentenza n. 11504/2017) aveva abbandonato quel parametro, sostituendolo con il criterio dell'**autosufficienza economica** del richiedente. Il cambio di rotta aveva sollevato critiche, soprattutto per le conseguenze nei confronti del coniuge che, durante il matrimonio, aveva sacrificato le proprie prospettive professionali per dedicarsi alla famiglia.
+L'assegno divorzile è disciplinato dall'**art. 5, comma 6, della legge n. 898 del 1970**: il giudice lo riconosce quando il coniuge richiedente non ha mezzi adeguati e non può procurarseli per ragioni oggettive, tenendo conto di una serie di elementi indicati dalla norma (condizioni dei coniugi, ragioni della decisione, contributo personale ed economico alla vita familiare, redditi, durata del matrimonio).
 
-Il contrasto è stato rimesso alle Sezioni Unite.
+Per quasi trent'anni l'«adeguatezza» dei mezzi è stata misurata sul **tenore di vita matrimoniale**: in sostanza, l'assegno serviva a mantenere all'ex coniuge un livello di vita analogo a quello avuto durante le nozze. Nel 2017 la Prima sezione civile, con la sentenza n. 11504/2017, ha cambiato prospettiva, sostituendo quel parametro con l'**autosufficienza economica** del richiedente: chi è in grado di mantenersi da solo non ha diritto all'assegno, indipendentemente dal benessere goduto in passato.
 
-## Il principio affermato
+Il nuovo orientamento ha sollevato molte critiche. Applicato in modo rigido, rischiava di penalizzare proprio chi, per scelta condivisa con l'altro coniuge, aveva rinunciato o ridotto il lavoro per occuparsi della casa e dei figli, contribuendo così alla carriera e al patrimonio dell'altro. Pensiamo, a titolo di esempio, a chi dopo vent'anni di matrimonio dedicati alla famiglia percepisce un piccolo reddito part-time: «autosufficiente» in senso stretto, ma con un percorso professionale sacrificato in modo difficilmente recuperabile.
 
-Le Sezioni Unite hanno escluso che il giudizio possa fondarsi su un solo parametro — sia esso il tenore di vita o l'autosufficienza — e hanno adottato un **criterio composito**.
+Per comporre il contrasto la questione è stata rimessa alle **Sezioni Unite**, che si sono pronunciate con la sentenza dell'11 luglio 2018, n. 18287.
 
-> L'assegno divorzile ha una funzione **assistenziale** e, in pari misura, **compensativa e perequativa**.
+## Il principio affermato dalla Cassazione
 
-In concreto, il giudice deve:
+Le Sezioni Unite (Cass. civ., Sez. Un., 11 luglio 2018, n. 18287) hanno escluso che il giudizio possa fondarsi su un solo parametro, che si tratti del tenore di vita o dell'autosufficienza. Gli elementi elencati dall'art. 5, comma 6, vanno considerati **tutti insieme e sullo stesso piano**, perché l'assegno divorzile ha una funzione **assistenziale** e, in pari misura, **compensativa e perequativa**.
 
-1. **comparare le condizioni economico-patrimoniali** delle parti;
-2. se emerge uno squilibrio rilevante, **verificarne le cause**, accertando se esso dipenda dalle scelte di conduzione della vita familiare adottate di comune accordo;
+In concreto, il giudice deve seguire un percorso in più passaggi:
+
+1. **confrontare le condizioni economico-patrimoniali** delle parti al momento del divorzio;
+2. se emerge uno squilibrio rilevante, **accertarne le cause**, verificando in particolare se derivi dalle scelte di conduzione della vita familiare adottate di comune accordo;
 3. valutare il **contributo fornito dal richiedente** alla formazione del patrimonio comune e di quello personale dell'altro coniuge, anche attraverso il lavoro domestico e la cura dei figli;
-4. tenere conto della **durata del matrimonio** e dell'**età** del richiedente, quali indici delle sue concrete possibilità di recuperare autonomia economica.
+4. considerare la **durata del matrimonio** e l'**età** del richiedente, quali indici delle sue reali possibilità di recuperare un'autonomia economica.
 
-## Le conseguenze pratiche
+L'assegno, dunque, non serve a ricostruire il tenore di vita matrimoniale, ma neppure si riduce a un sostegno minimo per chi è privo di mezzi: deve garantire all'ex coniuge un livello di reddito adeguato al contributo che ha dato alla vita familiare, quando lo squilibrio economico ne è la conseguenza.
 
-L'assegno non mira a ricostituire il tenore di vita matrimoniale, ma neppure si riduce a un sostegno minimo per chi è privo di mezzi. Assume rilievo centrale la **storia della coppia**: le rinunce professionali, i ruoli assunti, il contributo dato alla famiglia.
+## Cosa cambia in pratica
 
-Ne deriva che, nel giudizio di divorzio, è decisivo **documentare con precisione**:
+Il criterio composito ha reso decisiva la **storia della coppia**. Nel giudizio di divorzio non basta più dimostrare la differenza di reddito: bisogna spiegare da dove nasce e quale ruolo ciascuno ha avuto nella famiglia.
 
-- i redditi e il patrimonio di entrambe le parti;
-- il percorso lavorativo del richiedente prima e durante il matrimonio;
-- le scelte condivise sull'organizzazione familiare (ad esempio, l'abbandono o la riduzione dell'attività lavorativa);
-- la durata effettiva della convivenza matrimoniale.
+Per chi **chiede l'assegno** è importante documentare:
+
+- il percorso di studio e lavoro prima del matrimonio e le occasioni professionali eventualmente rifiutate;
+- le scelte condivise sull'organizzazione familiare, come la rinuncia o la riduzione dell'attività lavorativa;
+- il contributo dato alla crescita dei figli e alla gestione della casa;
+- la durata effettiva della convivenza matrimoniale e le attuali prospettive di reinserimento lavorativo.
+
+Per chi **è chiamato a versarlo**, invece, assumono rilievo:
+
+- l'effettiva capacità lavorativa e reddituale dell'altro coniuge;
+- l'assenza di un nesso tra lo squilibrio economico e le scelte familiari comuni;
+- un matrimonio di breve durata o un patrimonio formato in modo autonomo;
+- eventuali redditi o beni dell'altra parte non dichiarati.
+
+In entrambi i casi la qualità dell'istruttoria fa la differenza: dichiarazioni dei redditi, estratti conto, documentazione sul lavoro svolto e prove testimoniali sulle scelte familiari sono spesso determinanti. Per un inquadramento più generale della materia si può consultare la pagina dello studio dedicata al [diritto di famiglia e alle successioni](/aree-di-attivita/diritto-di-famiglia-e-successioni/).
+
+## Domande frequenti
+
+### Chi ha diritto all'assegno divorzile?
+
+L'ex coniuge che non dispone di mezzi adeguati e non può procurarseli per ragioni oggettive. Dopo le Sezioni Unite del 2018, l'adeguatezza si valuta tenendo conto anche del contributo dato alla famiglia e delle rinunce professionali compiute di comune accordo, non solo dell'autosufficienza economica.
+
+### Come si calcola l'importo dell'assegno divorzile?
+
+Non esiste una formula matematica. Il giudice confronta redditi e patrimoni, verifica le cause dello squilibrio e pondera durata del matrimonio, età, contributo alla vita familiare e capacità lavorativa del richiedente. L'importo è quindi frutto di una valutazione caso per caso.
+
+### Se l'ex coniuge inizia una nuova convivenza perde l'assegno?
+
+Non automaticamente. Con la sentenza n. 32198 del 2021 le Sezioni Unite hanno chiarito che una nuova convivenza stabile fa venire meno la componente assistenziale, ma può restare quella compensativa, legata al contributo dato in passato alla famiglia, eventualmente anche per un periodo limitato.
+
+### L'assegno divorzile si può modificare nel tempo?
+
+Sì. L'art. 9 della legge n. 898/1970 consente di chiedere la revisione dell'assegno quando sopravvengono giustificati motivi, come un cambiamento significativo dei redditi di una delle parti. Fa eccezione l'assegno versato in un'unica soluzione, che chiude definitivamente ogni pretesa economica.
 
 ## In sintesi
 
-La pronuncia ha restituito al giudice una valutazione **complessiva e individualizzata**, che tiene insieme solidarietà post-coniugale e riconoscimento del contributo fornito alla vita familiare. Un'istruttoria accurata sugli elementi indicati dalle Sezioni Unite è oggi determinante per l'esito del giudizio, sia per chi richiede l'assegno sia per chi è chiamato a corrisponderlo.
+La sentenza n. 18287/2018 ha restituito al giudice una valutazione **complessiva e personalizzata**, che tiene insieme solidarietà tra ex coniugi e riconoscimento del contributo dato alla famiglia. Chi affronta un divorzio, da una parte o dall'altra, dovrebbe preparare con cura la documentazione sugli elementi indicati dalle Sezioni Unite: è su quelli che si gioca l'esito del giudizio.
