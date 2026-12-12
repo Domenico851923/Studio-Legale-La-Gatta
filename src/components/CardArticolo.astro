@@ -1,14 +1,27 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formattaData } from '../utils/date';
+import { Image } from 'astro:assets';
+import { copertinaArticolo } from '../data/immagini';
 interface Props {
   articolo: CollectionEntry<'blog'>;
 }
 const { articolo } = Astro.props;
 const { titolo, descrizione, data, sentenza, categoria } = articolo.data;
+const copertina = copertinaArticolo(articolo);
 ---
 
 <article class="group flex h-full flex-col border border-slate-200 bg-white p-7 transition-shadow hover:shadow-lg hover:shadow-notte-900/5">
+  <Image
+    src={copertina.src}
+    alt=""
+    widths={[400, 800]}
+    sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
+    format="webp"
+    quality={70}
+    loading="lazy"
+    class="-mx-7 -mt-7 mb-6 aspect-[40/21] w-[calc(100%+3.5rem)] max-w-none bg-notte-900 object-cover"
+  />
   <div class="flex flex-wrap items-center gap-3 text-xs">
     <span class="font-semibold tracking-wide text-oro-600 uppercase">{categoria}</span>
   </div>

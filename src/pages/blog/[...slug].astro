@@ -10,6 +10,8 @@ import { areaPerTitolo } from '../../data/aree';
 import { formattaData } from '../../utils/date';
 import { titoloSeoArticolo } from '../../utils/seo';
 import BoxAutore from '../../components/BoxAutore.astro';
+import { Image, getImage } from 'astro:assets';
+import { copertinaArticolo } from '../../data/immagini';
 
 export const getStaticPaths = (async () => {
   const articoli = await articoliPubblicati();
@@ -27,6 +29,11 @@ const titoloPagina = titoloSeoArticolo(titolo, titoloSeo)!;
 const metaDescrizione = descrizioneSeo ?? descrizione;
 const url = new URL(`/blog/${articolo.id}/`, Astro.site).toString();
 const ultimaModifica = aggiornato ?? data;
+
+// Copertina: immagine del frontmatter o, in mancanza, quella dell'area
+const copertina = copertinaArticolo(articolo);
+const og = await getImage({ src: copertina.src, width: 1200, height: 630, format: 'jpeg', quality: 80 });
+const urlOg = new URL(og.src, Astro.site).toString();
 
 const articoloLd = {
   '@context': 'https://schema.org',
@@ -50,10 +57,17 @@ const articoloLd = {
   keywords: tag.join(', '),
   inLanguage: 'it-IT',
   isAccessibleForFree: true,
+  image: { '@type': 'ImageObject', url: urlOg, width: 1200, height: 630 },
 };
 ---
 
-<Base titoloEsatto={titoloPagina} descrizione={metaDescrizione} tipo="article" jsonLd={articoloLd}>
+<Base
+  titoloEsatto={titoloPagina}
+  descrizione={metaDescrizione}
+  tipo="article"
+  jsonLd={articoloLd}
+  immagineOg={{ url: urlOg, alt: copertina.alt, width: 1200, height: 630 }}
+>
   <Fragment slot="head">
     <meta property="article:published_time" content={data.toISOString()} />
     <meta property="article:modified_time" content={ultimaModifica.toISOString()} />
@@ -99,6 +113,19 @@ const articoloLd = {
   <article class="py-16 md:py-20">
     <div class="container-sito">
       <div class="mx-auto max-w-3xl">
+        <figure class="mb-10">
+          <Image
+            src={copertina.src}
+            alt={copertina.alt}
+            widths={[480, 768, 1200]}
+            sizes="(min-width: 800px) 768px, 100vw"
+            format="webp"
+            quality={78}
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[40/21] w-full bg-notte-900 object-cover"
+          />
+        </figure>
         <div class="mb-10 border-l-4 border-oro-500 bg-avorio px-6 py-5">
           <p class="text-xs font-semibold tracking-widest text-oro-600 uppercase">In sintesi</p>
           <p class="mt-2 font-serif text-xl leading-relaxed text-notte-900">{descrizione}</p>

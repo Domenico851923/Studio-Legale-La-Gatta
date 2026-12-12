@@ -20,7 +20,7 @@ Astro 7 + Tailwind CSS 4. Sito statico, ottimizzato per la SEO (sitemap, dati st
 
 ## Pubblicare un nuovo articolo
 
-Creare un file `.md` in `src/content/blog/`:
+Creare un file `.md` in `src/content/blog/` seguendo [automation/editorial-guidelines.md](automation/editorial-guidelines.md):
 
 ```md
 ---

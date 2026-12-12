@@ -9,7 +9,8 @@ import { SEO, titoloSeoArticolo, descrizioneSeoValida } from './utils/seo';
  */
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z
+  schema: ({ image }) =>
+    z
     .object({
     titolo: z.string(),
     /** Titolo per Google (facoltativo): da usare quando il titolo dell'articolo supera i 60 caratteri */
@@ -22,6 +23,13 @@ const blog = defineCollection({
     data: z.coerce.date(),
     /** Data di ultimo aggiornamento (facoltativa) */
     aggiornato: z.coerce.date().optional(),
+    /**
+     * Immagine di copertina (facoltativa), percorso relativo al file .md,
+     * es. "../../assets/aree/aste-immobiliari.webp". Se assente si usa l'immagine dell'area.
+     */
+    immagine: image().optional(),
+    /** Testo alternativo dell'immagine (consigliato, 40–150 caratteri) */
+    immagineAlt: z.string().min(20).max(150).optional(),
     /** Estremi della pronuncia, es. "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287" */
     sentenza: z.string(),
     /** Deve corrispondere a una delle aree di attività */

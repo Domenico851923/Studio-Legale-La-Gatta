@@ -4,6 +4,8 @@ titoloSeo: "Danno non patrimoniale: Cass. SU 26972/2008"
 descrizione: "Le «sentenze San Martino» delle Sezioni Unite hanno ricondotto il danno non patrimoniale a una categoria unitaria ex art. 2059 c.c., ponendo le basi dell'attuale sistema risarcitorio."
 descrizioneSeo: "Danno non patrimoniale: con la sentenza n. 26972/2008 le Sezioni Unite lo riconducono a categoria unitaria ex art. 2059 c.c. Principi ed effetti pratici."
 data: 2026-12-04
+immagine: "../../assets/aree/responsabilita-civile-e-risarcimento-danni.webp"
+immagineAlt: "Uno scudo in oro su fondo blu notte, simbolo della responsabilità civile, per l'articolo sul danno non patrimoniale"
 sentenza: "Cass. civ., Sez. Un., 11 novembre 2008, n. 26972"
 categoria: "Responsabilità Civile e Risarcimento Danni"
 tag: ["danno non patrimoniale", "art. 2059 c.c.", "danno esistenziale", "Sezioni Unite"]

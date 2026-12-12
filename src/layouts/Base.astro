@@ -15,9 +15,11 @@ interface Props {
   noindex?: boolean;
   /** Titolo completo già pronto (usato così com'è, senza suffisso): es. articoli entro 60 caratteri */
   titoloEsatto?: string;
+  /** Immagine per l'anteprima social (URL assoluto) */
+  immagineOg?: { url: string; alt: string; width: number; height: number };
 }
 
-const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd, noindex = false, titoloEsatto } = Astro.props;
+const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd, noindex = false, titoloEsatto, immagineOg } = Astro.props;
 
 // Home: "Avv. Domenico La Gatta | Studio Legale Diritto Civile"; altre pagine: "<Pagina> | Avv. Domenico La Gatta"
 const titoloCompleto = titoloEsatto ? titoloEsatto : titolo ? `${titolo} | ${site.nomeSeo}` : `${site.nomeSeo} | Studio Legale Diritto Civile`;
@@ -93,7 +95,18 @@ const schemaSito = {
     <meta property="og:title" content={titoloCompleto} />
     <meta property="og:description" content={descrizione} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    {
+      immagineOg && (
+        <>
+          <meta property="og:image" content={immagineOg.url} />
+          <meta property="og:image:width" content={String(immagineOg.width)} />
+          <meta property="og:image:height" content={String(immagineOg.height)} />
+          <meta property="og:image:alt" content={immagineOg.alt} />
+          <meta name="twitter:image" content={immagineOg.url} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content={immagineOg ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={titoloCompleto} />
     <meta name="twitter:description" content={descrizione} />
 
