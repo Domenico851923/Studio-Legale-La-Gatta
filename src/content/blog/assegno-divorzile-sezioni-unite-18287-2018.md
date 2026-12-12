@@ -1,6 +1,8 @@
 ---
 titolo: "Assegno divorzile: il criterio «composito» delle Sezioni Unite"
+titoloSeo: "Assegno divorzile: Cass. SU n. 18287/2018"
 descrizione: "Con la sentenza n. 18287/2018 le Sezioni Unite hanno superato il riferimento al tenore di vita matrimoniale, riconoscendo all'assegno divorzile una funzione assistenziale e, insieme, compensativo-perequativa."
+descrizioneSeo: "Assegno divorzile: con la sentenza n. 18287/2018 le Sezioni Unite adottano il criterio composito, con funzione assistenziale e compensativo-perequativa."
 data: 2026-11-20
 sentenza: "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287"
 categoria: "Diritto di Famiglia e Successioni"

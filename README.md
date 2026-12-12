@@ -25,8 +25,11 @@ Creare un file `.md` in `src/content/blog/`:
 ```md
 ---
 titolo: "Titolo dell'articolo"
-descrizione: "Sintesi in una o due frasi (max 260 caratteri)."
+titoloSeo: "Titolo breve per Google"            # facoltativo: obbligatorio se il titolo supera i 60 caratteri
+descrizione: "Sintesi in una o due frasi (max 260 caratteri), mostrata in pagina."
+descrizioneSeo: "Meta description per Google."   # tra 140 e 155 caratteri (facoltativa se lo è già la sintesi)
 data: 2026-12-15
+aggiornato: 2027-01-10                         # facoltativo: data di ultimo aggiornamento
 sentenza: "Cass. civ., Sez. III, 10 dicembre 2026, n. 12345"
 categoria: "Responsabilità Civile e Risarcimento Danni"
 tag: ["parola chiave"]
@@ -39,4 +42,5 @@ Testo dell'articolo in Markdown…
 `categoria` deve essere una delle sette aree: `Responsabilità Civile e Risarcimento Danni`, `Contrattualistica e Consulenza Aziendale`, `Obbligazioni e Diritti Reali`, `Aste Immobiliari`, `Tutela del Patrimonio`, `Recupero Crediti`, `Diritto di Famiglia e Successioni`.
 
 Le aree di attività (testi, servizi, FAQ, ordine) si modificano in `src/data/aree.ts`.
-L'articolo compare automaticamente nel blog, in home (ultimi 3) e nella pagina dell'area corrispondente.
+La build si blocca con un messaggio chiaro se il titolo per Google supera i 60 caratteri o se la meta description non è tra 140 e 155.
+L'articolo compare automaticamente nella sitemap, nel blog, in home (ultimi 3) e nella pagina dell'area corrispondente.

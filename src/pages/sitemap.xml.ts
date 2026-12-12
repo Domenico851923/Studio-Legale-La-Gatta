@@ -6,14 +6,15 @@ import { articoliPubblicati } from '../utils/blog';
 export const GET: APIRoute = async ({ site }) => {
   const articoli = await articoliPubblicati();
   const oggi = new Date().toISOString().slice(0, 10);
+  const ultimaModifica = (a: (typeof articoli)[number]) => (a.data.aggiornato ?? a.data.data).toISOString().slice(0, 10);
 
   const pagine: { percorso: string; lastmod?: string; priorita: string }[] = [
     { percorso: '/', priorita: '1.0' },
     { percorso: '/chi-siamo/', priorita: '0.8' },
     { percorso: '/aree-di-attivita/', priorita: '0.8' },
     ...aree.map((a) => ({ percorso: `/aree-di-attivita/${a.slug}/`, priorita: '0.7' })),
-    { percorso: '/blog/', lastmod: articoli[0]?.data.data.toISOString().slice(0, 10), priorita: '0.7' },
-    ...articoli.map((a) => ({ percorso: `/blog/${a.id}/`, lastmod: a.data.data.toISOString().slice(0, 10), priorita: '0.6' })),
+    { percorso: '/blog/', lastmod: articoli.map(ultimaModifica).sort().at(-1), priorita: '0.7' },
+    ...articoli.map((a) => ({ percorso: `/blog/${a.id}/`, lastmod: ultimaModifica(a), priorita: '0.6' })),
     { percorso: '/contatti/', priorita: '0.8' },
     { percorso: '/privacy-policy/', priorita: '0.2' },
   ];

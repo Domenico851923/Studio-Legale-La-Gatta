@@ -8,6 +8,8 @@ import CardArticolo from '../../components/CardArticolo.astro';
 import { articoliPubblicati } from '../../utils/blog';
 import { areaPerTitolo } from '../../data/aree';
 import { formattaData } from '../../utils/date';
+import { titoloSeoArticolo } from '../../utils/seo';
+import BoxAutore from '../../components/BoxAutore.astro';
 
 export const getStaticPaths = (async () => {
   const articoli = await articoliPubblicati();
@@ -16,27 +18,49 @@ export const getStaticPaths = (async () => {
 
 const { articolo } = Astro.props as { articolo: CollectionEntry<'blog'> };
 const { Content } = await render(articolo);
-const { titolo, descrizione, data, sentenza, categoria, tag } = articolo.data;
+const { titolo, titoloSeo, descrizione, descrizioneSeo, data, aggiornato, sentenza, categoria, tag } = articolo.data;
 const area = areaPerTitolo(categoria);
 const altri = (await articoliPubblicati()).filter((a) => a.id !== articolo.id).slice(0, 2);
 
+// Metadati SEO (limiti verificati in fase di build da src/content.config.ts)
+const titoloPagina = titoloSeoArticolo(titolo, titoloSeo)!;
+const metaDescrizione = descrizioneSeo ?? descrizione;
+const url = new URL(`/blog/${articolo.id}/`, Astro.site).toString();
+const ultimaModifica = aggiornato ?? data;
+
 const articoloLd = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: titolo,
-  description: descrizione,
+  '@type': 'Article',
+  headline: titolo.length <= 110 ? titolo : titoloPagina,
+  description: metaDescrizione,
   datePublished: data.toISOString(),
-  author: { '@type': 'Person', '@id': new URL('/#avvocato', Astro.site).toString(), name: 'Avv. Domenico La Gatta' },
+  dateModified: ultimaModifica.toISOString(),
+  author: {
+    '@type': 'Person',
+    '@id': new URL('/#avvocato', Astro.site).toString(),
+    name: 'Avv. Domenico La Gatta',
+    jobTitle: 'Avvocato',
+    url: new URL('/chi-siamo/', Astro.site).toString(),
+  },
   publisher: { '@id': new URL('/#studio', Astro.site).toString() },
-  mainEntityOfPage: new URL(`/blog/${articolo.id}/`, Astro.site).toString(),
-  about: sentenza,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  url,
   articleSection: categoria,
+  about: { '@type': 'Thing', name: sentenza },
   keywords: tag.join(', '),
   inLanguage: 'it-IT',
+  isAccessibleForFree: true,
 };
 ---
 
-<Base titolo={titolo} descrizione={descrizione} tipo="article" jsonLd={articoloLd}>
+<Base titoloEsatto={titoloPagina} descrizione={metaDescrizione} tipo="article" jsonLd={articoloLd}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={data.toISOString()} />
+    <meta property="article:modified_time" content={ultimaModifica.toISOString()} />
+    <meta property="article:section" content={categoria} />
+    <meta property="article:author" content="Avv. Domenico La Gatta" />
+    {tag.map((t) => <meta property="article:tag" content={t} />)}
+  </Fragment>
   <IntestazionePagina
     occhiello={categoria}
     titolo={titolo}
@@ -47,12 +71,24 @@ const articoloLd = {
         <dt class="text-xs tracking-widest text-slate-400 uppercase">Pubblicato il</dt>
         <dd class="mt-1 text-white"><time datetime={data.toISOString()}>{formattaData(data)}</time></dd>
       </div>
+      {
+        aggiornato && (
+          <div>
+            <dt class="text-xs tracking-widest text-slate-400 uppercase">Aggiornato il</dt>
+            <dd class="mt-1 text-white"><time datetime={aggiornato.toISOString()}>{formattaData(aggiornato)}</time></dd>
+          </div>
+        )
+      }
+      <div>
+        <dt class="text-xs tracking-widest text-slate-400 uppercase">Autore</dt>
+        <dd class="mt-1 text-white">Avv. Domenico La Gatta</dd>
+      </div>
       <div>
         <dt class="text-xs tracking-widest text-slate-400 uppercase">Pronuncia</dt>
         <dd class="mt-1 font-semibold text-oro-300">{sentenza}</dd>
       </div>
       <div>
-        <dt class="text-xs tracking-widest text-slate-400 uppercase">Categoria</dt>
+        <dt class="text-xs tracking-widest text-slate-400 uppercase">Settore</dt>
         <dd class="mt-1 text-white">
           {area ? <a href={`/aree-di-attivita/${area.slug}`} class="underline decoration-oro-500/60 underline-offset-4 hover:text-oro-300">{categoria}</a> : categoria}
         </dd>
@@ -84,10 +120,25 @@ const articoloLd = {
           )
         }
 
-        <p class="mt-10 text-xs leading-relaxed text-slate-500">
-          Il presente contributo ha finalità esclusivamente informative e non costituisce parere legale. Per una
-          valutazione del caso concreto è necessaria una consulenza personalizzata.
-        </p>
+        <!-- Box autore / redazione -->
+        <div class="mt-12">
+          <BoxAutore />
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="mt-8 flex gap-4 border-l-4 border-slate-400 bg-slate-50 px-6 py-5" role="note">
+          <svg class="mt-0.5 h-5 w-5 flex-none text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13h.01M11 12h1v5h1"></path>
+          </svg>
+          <div class="text-sm leading-relaxed text-slate-600">
+            <p class="font-semibold text-notte-900">Nota importante</p>
+            <p class="mt-1">
+              Questo articolo ha scopo puramente informativo e divulgativo e <strong>non sostituisce un parere legale</strong>.
+              Ogni situazione presenta caratteristiche proprie: per una valutazione del tuo caso concreto è necessaria una
+              consulenza personalizzata con un avvocato.
+            </p>
+          </div>
+        </div>
 
         <!-- Box finale: consulenza sul tema trattato -->
         <div class="mt-12">

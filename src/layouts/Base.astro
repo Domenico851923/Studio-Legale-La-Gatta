@@ -13,12 +13,14 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   /** Esclude la pagina dai motori di ricerca (es. 404) */
   noindex?: boolean;
+  /** Titolo completo già pronto (usato così com'è, senza suffisso): es. articoli entro 60 caratteri */
+  titoloEsatto?: string;
 }
 
-const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd, noindex = false } = Astro.props;
+const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd, noindex = false, titoloEsatto } = Astro.props;
 
 // Home: "Avv. Domenico La Gatta | Studio Legale Diritto Civile"; altre pagine: "<Pagina> | Avv. Domenico La Gatta"
-const titoloCompleto = titolo ? `${titolo} | ${site.nomeSeo}` : `${site.nomeSeo} | Studio Legale Diritto Civile`;
+const titoloCompleto = titoloEsatto ? titoloEsatto : titolo ? `${titolo} | ${site.nomeSeo}` : `${site.nomeSeo} | Studio Legale Diritto Civile`;
 const siteUrl = Astro.site!.toString().replace(/\/$/, '');
 const percorso = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replace(/\/$/, '')}/`;
 const canonical = new URL(percorso, Astro.site).toString();
@@ -97,6 +99,7 @@ const schemaSito = {
 
     <script type="application/ld+json" set:html={JSON.stringify(schemaSito)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">
     <a href="#contenuto" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2">Vai al contenuto</a>
