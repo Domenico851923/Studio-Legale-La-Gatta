@@ -41,6 +41,12 @@ export const site = {
     polizzaMassimale: '',
   },
 
+  // Profili social: incollare l'indirizzo completo (https://...). Finché un campo è vuoto la sua icona non compare.
+  social: {
+    linkedin: 'https://www.linkedin.com/in/domenico-la-gatta-57238631/',
+    facebook: 'https://www.facebook.com/profile.php?id=100054495578852',
+  },
+
   // Endpoint del modulo contatti (es. Formspree, Getform, Netlify Forms o un backend proprio).
   // Finché è vuoto, il modulo apre il client di posta con i dati compilati.
   formEndpoint: '',

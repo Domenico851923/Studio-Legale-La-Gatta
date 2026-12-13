@@ -1,5 +1,6 @@
 ---
 import { site, navigazione } from '../data/site';
+import Social from './Social.astro';
 const percorso = Astro.url.pathname.replace(/\/$/, '') || '/';
 const attivo = (href: string) => (href === '/' ? percorso === '/' : percorso.startsWith(href));
 ---
@@ -26,6 +27,7 @@ const attivo = (href: string) => (href === '/' ? percorso === '/' : percorso.sta
           </a>
         ))
       }
+      <Social class="gap-3 border-l border-white/15 pl-6" classeIcona="h-[1.05rem] w-[1.05rem] text-slate-300 hover:text-oro-300" />
       <a href="/contatti#modulo" class="btn-oro whitespace-nowrap !py-2.5">Richiedi una consulenza</a>
     </nav>
 
@@ -55,6 +57,7 @@ const attivo = (href: string) => (href === '/' ? percorso === '/' : percorso.sta
           </a>
         ))
       }
+      <Social class="mt-5" classeIcona="h-5 w-5 text-slate-300 hover:text-oro-300" />
       <a href="/contatti#modulo" class="btn-oro mt-5">Richiedi una consulenza</a>
     </div>
   </nav>

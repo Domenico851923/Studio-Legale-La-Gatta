@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import PulsanteWhatsApp from '../components/PulsanteWhatsApp.astro';
 import { site } from '../data/site';
 import { aree } from '../data/aree';
+import { getImage } from 'astro:assets';
+import { foto } from '../data/foto';
 
 interface Props {
   titolo?: string;
@@ -19,7 +21,17 @@ interface Props {
   immagineOg?: { url: string; alt: string; width: number; height: number };
 }
 
-const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd, noindex = false, titoloEsatto, immagineOg } = Astro.props;
+const { titolo, descrizione = site.descrizione, tipo = 'website', jsonLd, noindex = false, titoloEsatto } = Astro.props;
+
+// Anteprima social: immagine della pagina (es. copertina dell'articolo) o, in mancanza,
+// la foto dello studio ritagliata nel formato consigliato 1200×630.
+const ogPredefinita = await getImage({ src: foto.studio.src, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: 80 });
+const immagineOg = Astro.props.immagineOg ?? {
+  url: new URL(ogPredefinita.src, Astro.site).toString(),
+  alt: foto.studio.alt,
+  width: 1200,
+  height: 630,
+};
 
 // Home: "Avv. Domenico La Gatta | Studio Legale Diritto Civile"; altre pagine: "<Pagina> | Avv. Domenico La Gatta"
 const titoloCompleto = titoloEsatto ? titoloEsatto : titolo ? `${titolo} | ${site.nomeSeo}` : `${site.nomeSeo} | Studio Legale Diritto Civile`;
@@ -28,6 +40,8 @@ const percorso = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replac
 const canonical = new URL(percorso, Astro.site).toString();
 
 // Dati strutturati Schema.org: sito web + studio legale/avvocato
+const profiliSocial = Object.values(site.social).filter(Boolean);
+const sameAs = profiliSocial.length ? { sameAs: profiliSocial } : {};
 const schemaSito = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -60,6 +74,7 @@ const schemaSito = {
       areaServed: { '@type': 'Country', name: 'Italia' },
       knowsAbout: ['Diritto Civile', ...aree.map((a) => a.titolo)],
       founder: { '@id': `${siteUrl}/#avvocato` },
+      ...sameAs,
     },
     {
       '@type': 'Person',
@@ -70,6 +85,7 @@ const schemaSito = {
       knowsAbout: 'Diritto Civile',
       worksFor: { '@id': `${siteUrl}/#studio` },
       url: siteUrl,
+      ...sameAs,
     },
   ],
 };
@@ -95,18 +111,14 @@ const schemaSito = {
     <meta property="og:title" content={titoloCompleto} />
     <meta property="og:description" content={descrizione} />
     <meta property="og:url" content={canonical} />
-    {
-      immagineOg && (
-        <>
-          <meta property="og:image" content={immagineOg.url} />
-          <meta property="og:image:width" content={String(immagineOg.width)} />
-          <meta property="og:image:height" content={String(immagineOg.height)} />
-          <meta property="og:image:alt" content={immagineOg.alt} />
-          <meta name="twitter:image" content={immagineOg.url} />
-        </>
-      )
-    }
-    <meta name="twitter:card" content={immagineOg ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={immagineOg.url} />
+    <meta property="og:image:secure_url" content={immagineOg.url} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(immagineOg.width)} />
+    <meta property="og:image:height" content={String(immagineOg.height)} />
+    <meta property="og:image:alt" content={immagineOg.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={immagineOg.url} />
     <meta name="twitter:title" content={titoloCompleto} />
     <meta name="twitter:description" content={descrizione} />
 

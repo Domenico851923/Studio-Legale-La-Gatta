@@ -3,6 +3,7 @@ import { site, navigazione } from '../data/site';
 import { aree } from '../data/aree';
 import QrCode from './QrCode.astro';
 import Icona from './Icona.astro';
+import Social from './Social.astro';
 const { contatti: c, deontologia: d } = site;
 const anno = new Date().getFullYear();
 // Riga informativa: mostra solo i dati compilati in src/data/site.ts
@@ -23,6 +24,7 @@ const datiLegali = [
       <p class="mt-5 text-sm leading-relaxed text-slate-400">
         Assistenza giudiziale e stragiudiziale in materia di diritto civile, per privati, professionisti e imprese.
       </p>
+      <Social class="mt-6" classeIcona="h-5 w-5 text-oro-300 hover:text-white" />
     </div>
 
     <div>
