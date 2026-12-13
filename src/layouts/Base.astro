@@ -103,6 +103,7 @@ const schemaSito = {
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Avvocato Lagatta — Giurisprudenza" href={new URL('/rss.xml', Astro.site)} />
     <meta name="theme-color" content="#0f1c2e" />
 
     <meta property="og:type" content={tipo} />
