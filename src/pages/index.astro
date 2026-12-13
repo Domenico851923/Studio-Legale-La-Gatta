@@ -88,15 +88,15 @@ const puntiDiForza = [
 
   <!-- PRESENTAZIONE DELLO STUDIO -->
   <section class="py-20 md:py-28">
-    <div class="container-sito grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-      <figure class="relative">
+    <div class="container-sito grid items-center gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      <figure class="relative mx-auto w-full max-w-sm lg:max-w-none">
         <div class="absolute inset-0 translate-x-3 translate-y-3 border border-oro-500/60 sm:translate-x-4 sm:translate-y-4" aria-hidden="true"></div>
         <Image
-          src={foto.studio.src}
-          alt={foto.studio.alt}
-          widths={[640, 960, 1344]}
-          sizes="(min-width: 1024px) 55vw, 100vw"
-          class="relative aspect-[16/9] w-full object-cover object-[50%_30%] shadow-xl shadow-notte-950/20 ring-1 ring-oro-500/30"
+          src={foto.autore.src}
+          alt={foto.autore.alt}
+          widths={[400, 640, 864]}
+          sizes="(min-width: 1280px) 26rem, (min-width: 1024px) 24rem, 24rem"
+          class="relative aspect-[4/5] w-full object-cover object-[50%_20%] shadow-xl shadow-notte-950/20 ring-1 ring-oro-500/30"
         />
       </figure>
       <div>

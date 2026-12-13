@@ -1,16 +1,14 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import { foto } from '../data/foto';
 
 interface Props {
   class?: string;
 }
 const { class: classe = '' } = Astro.props;
 
-// La foto viene mostrata solo se il file esiste davvero in /public (es. public/images/avv-domenico-la-gatta.jpg).
-// Finché manca, resta una cornice decorativa senza testo.
-const fotoPresente = !!site.foto && fs.existsSync(path.join(process.cwd(), 'public', site.foto));
+// Foto in alto nella Home: l'Avv. La Gatta alla scrivania (src/data/foto.ts).
+// L'immagine è orizzontale: il riquadro verticale la ritaglia centrandola sulla persona.
 ---
 
 <figure class:list={['relative', classe]}>
@@ -18,29 +16,15 @@ const fotoPresente = !!site.foto && fs.existsSync(path.join(process.cwd(), 'publ
   <div class="absolute inset-0 translate-x-3 translate-y-3 border border-oro-500/60 sm:translate-x-4 sm:translate-y-4" aria-hidden="true"></div>
 
   <div class="relative aspect-[4/5] w-full overflow-hidden bg-notte-800 shadow-2xl shadow-notte-950/50 ring-1 ring-oro-500/30">
-    {
-      fotoPresente ? (
-        <img
-          src={site.foto}
-          alt={`Ritratto dell'${site.avvocato}`}
-          class="h-full w-full object-cover object-top contrast-[1.05] saturate-[0.95]"
-          width="800"
-          height="1000"
-          sizes="(min-width: 1024px) 40vw, (min-width: 640px) 24rem, 90vw"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      ) : (
-        <div
-          class="flex h-full w-full items-center justify-center"
-          style="background-image: radial-gradient(circle at 1px 1px, rgba(205,179,130,0.12) 1px, transparent 0), linear-gradient(135deg, #1e3a5c, #0a1320); background-size: 22px 22px, 100% 100%;"
-          aria-hidden="true"
-        >
-          <span class="font-serif text-7xl font-semibold text-oro-400/90 sm:text-8xl">DLG</span>
-        </div>
-      )
-    }
+    <Image
+      src={foto.studio.src}
+      alt={foto.studio.alt}
+      widths={[480, 800, 1344]}
+      sizes="(min-width: 1024px) 28rem, (min-width: 640px) 24rem, 90vw"
+      class="h-full w-full object-cover object-[42%_50%] contrast-[1.05] saturate-[0.95]"
+      loading="eager"
+      fetchpriority="high"
+    />
     <!-- leggera sfumatura in basso per dare profondità e contrasto sul fondo scuro -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-notte-950/50 to-transparent" aria-hidden="true"></div>
   </div>
