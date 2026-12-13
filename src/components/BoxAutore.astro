@@ -1,12 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
+import { foto } from '../data/foto';
 ---
 
 <!-- Box autore / redazione mostrato in fondo a ogni articolo -->
 <aside class="flex flex-col gap-6 border border-slate-200 bg-white p-6 sm:flex-row sm:items-center sm:p-8" aria-label="Autore dell'articolo">
-  <div class="flex h-20 w-20 flex-none items-center justify-center rounded-full bg-notte-900 ring-2 ring-oro-500/60">
-    <span class="font-serif text-2xl font-semibold text-oro-300">DLG</span>
-  </div>
+  <Image
+    src={foto.autore.src}
+    alt={foto.autore.alt}
+    width={192}
+    class="h-24 w-24 flex-none rounded-full object-cover object-[50%_18%] ring-2 ring-oro-500/60"
+  />
   <div>
     <p class="text-xs font-semibold tracking-widest text-oro-600 uppercase">Autore · Redazione</p>
     <p class="mt-1 font-serif text-2xl text-notte-900">{site.avvocato}</p>

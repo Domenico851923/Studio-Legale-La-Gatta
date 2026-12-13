@@ -7,6 +7,8 @@ import BoxConsulenza from '../components/BoxConsulenza.astro';
 import { aree } from '../data/aree';
 import { site } from '../data/site';
 import { articoliPubblicati } from '../utils/blog';
+import { Image } from 'astro:assets';
+import { foto } from '../data/foto';
 
 const ultimi = (await articoliPubblicati()).slice(0, 3);
 
@@ -84,8 +86,42 @@ const puntiDiForza = [
     </div>
   </section>
 
-  <!-- AREE DI ATTIVITÀ -->
+  <!-- PRESENTAZIONE DELLO STUDIO -->
   <section class="py-20 md:py-28">
+    <div class="container-sito grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <figure class="relative">
+        <div class="absolute inset-0 translate-x-3 translate-y-3 border border-oro-500/60 sm:translate-x-4 sm:translate-y-4" aria-hidden="true"></div>
+        <Image
+          src={foto.studio.src}
+          alt={foto.studio.alt}
+          widths={[640, 960, 1344]}
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          class="relative aspect-[16/9] w-full object-cover object-[50%_30%] shadow-xl shadow-notte-950/20 ring-1 ring-oro-500/30"
+        />
+      </figure>
+      <div>
+        <p class="occhiello">Lo Studio</p>
+        <h2 class="mt-3 text-4xl font-semibold md:text-5xl">Un rapporto diretto, una strategia su misura</h2>
+        <div class="filetto"></div>
+        <p class="mt-6 text-lg leading-relaxed text-slate-600">
+          Nel diritto civile non esistono soluzioni valide per tutti. Per questo lo Studio imposta ogni incarico su un
+          rapporto diretto e trasparente con l’assistito, partendo dallo studio approfondito dei fatti e dalla
+          definizione di una strategia legale e patrimoniale precisa.
+        </p>
+        <p class="mt-4 leading-relaxed text-slate-600">
+          Ogni atto e ogni scelta strategica sono personalmente supervisionati dall’{site.avvocato}, con sedi a Napoli e
+          Milano e assistenza su tutto il territorio nazionale.
+        </p>
+        <a href="/chi-siamo" class="btn-notte mt-8">
+          Chi Siamo
+          <Icona nome="freccia" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREE DI ATTIVITÀ -->
+  <section class="border-t border-slate-200 py-20 md:py-28">
     <div class="container-sito">
       <div class="max-w-2xl">
         <p class="occhiello">Aree di attività</p>

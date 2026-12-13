@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import IntestazionePagina from '../components/IntestazionePagina.astro';
 import BoxConsulenza from '../components/BoxConsulenza.astro';
 import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import { foto } from '../data/foto';
 ---
 
 <Base
@@ -17,9 +19,28 @@ import { site } from '../data/site';
   />
 
   <section class="py-20 md:py-24">
-    <div class="container-sito">
+    <div class="container-sito grid gap-14 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+      <aside class="mx-auto w-full max-w-sm lg:mx-0 lg:max-w-none">
+        <figure class="lg:sticky lg:top-28">
+          <div class="relative">
+          <div class="absolute inset-0 translate-x-3 translate-y-3 border border-oro-500/60 sm:translate-x-4 sm:translate-y-4" aria-hidden="true"></div>
+          <Image
+            src={foto.profilo.src}
+            alt={foto.profilo.alt}
+            widths={[400, 640, 864]}
+            sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 22rem, 24rem"
+            class="relative aspect-[3/4] w-full object-cover object-top shadow-xl shadow-notte-950/20 ring-1 ring-oro-500/30"
+            loading="eager"
+          />
+          </div>
+          <figcaption class="relative mt-8 border-l-2 border-oro-500 pl-4">
+            <span class="block font-serif text-2xl text-notte-900">{site.avvocato}</span>
+            <span class="mt-1 block text-sm text-slate-600">{`Avvocato civilista · ${site.deontologia.ordine}`}</span>
+          </figcaption>
+        </figure>
+      </aside>
       <div
-        class="prose prose-lg prose-slate mx-auto max-w-3xl prose-headings:font-serif prose-headings:font-semibold prose-headings:text-notte-900 prose-h2:text-3xl prose-strong:text-notte-900"
+        class="prose prose-lg prose-slate max-w-3xl prose-headings:font-serif prose-headings:font-semibold prose-headings:text-notte-900 prose-h2:text-3xl prose-strong:text-notte-900"
       >
         <p>
           Abbiamo scelto di impostare la nostra attività su un rapporto diretto, trasparente e mirato con i nostri

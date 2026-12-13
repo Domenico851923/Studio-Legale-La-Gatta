@@ -12,6 +12,7 @@ import { titoloSeoArticolo } from '../../utils/seo';
 import BoxAutore from '../../components/BoxAutore.astro';
 import { Image, getImage } from 'astro:assets';
 import { copertinaArticolo } from '../../data/immagini';
+import { foto } from '../../data/foto';
 
 export const getStaticPaths = (async () => {
   const articoli = await articoliPubblicati();
@@ -95,7 +96,16 @@ const articoloLd = {
       }
       <div>
         <dt class="text-xs tracking-widest text-slate-400 uppercase">Autore</dt>
-        <dd class="mt-1 text-white">Avv. Domenico La Gatta</dd>
+        <dd class="mt-1 flex items-center gap-3 text-white">
+          <Image
+            src={foto.autore.src}
+            alt=""
+            width={80}
+            class="h-10 w-10 flex-none rounded-full object-cover object-[50%_18%] ring-2 ring-oro-500/60"
+            loading="eager"
+          />
+          Avv. Domenico La Gatta
+        </dd>
       </div>
       <div>
         <dt class="text-xs tracking-widest text-slate-400 uppercase">Pronuncia</dt>
