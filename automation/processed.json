@@ -1,6 +1,6 @@
 {
   "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
-  "aggiornato": "2026-12-12",
+  "aggiornato": "2026-12-14",
   "elementi": [
     {
       "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
@@ -41,6 +41,16 @@
       "titoloFonte": "Si prescrive in dieci anni il credito per il contratto di leasing",
       "fonte": "andreani-contratti",
       "dataElaborazione": "2026-12-12"
+    },
+    {
+      "estremi": "Cass. civ., Sez. III, ord. 1 dicembre 2026, n. 30636",
+      "titolo": "Occupazione abusiva di un terreno: come si prova il danno",
+      "slug": "occupazione-abusiva-terreno-risarcimento-danno",
+      "categoria": "Obbligazioni e Diritti Reali",
+      "url": "https://news.avvocatoandreani.it/articoli/occupazione-abusiva-terreno-perdita-godimento-prova-anche-presunzioni-109046.html",
+      "titoloFonte": "Occupazione abusiva del terreno: la perdita del godimento si prova anche per presunzioni",
+      "fonte": "andreani-cassazione",
+      "dataElaborazione": "2026-12-14"
     }
   ]
 }
