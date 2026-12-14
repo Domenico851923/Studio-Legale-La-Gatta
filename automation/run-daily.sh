@@ -55,18 +55,41 @@ if [[ $FORCE -eq 0 && -f "$ULTIMA" && "$(tr -d '[:space:]' < "$ULTIMA")" == "$OG
   exit 0
 fi
 
-# --- Evita esecuzioni sovrapposte ---
-LOCK="$AUTO/.run.lock"
-if ! mkdir "$LOCK" 2>/dev/null; then
-  echo "[$(date '+%Y-%m-%d %H:%M:%S')] Un'altra esecuzione è in corso: esco." >> "$LOG"
-  exit 0
+# --- Tiene sveglio il Mac per tutta la durata dell'esecuzione ---
+# Senza questo, lo stop per inattività (soprattutto a batteria) può interrompere la redazione a metà.
+# caffeinate -i impedisce solo lo stop per inattività e termina insieme allo script.
+if [[ -z "${AUTOMAZIONE_SVEGLIA:-}" && -x /usr/bin/caffeinate ]]; then
+  export AUTOMAZIONE_SVEGLIA=1
+  exec /usr/bin/caffeinate -i "$AUTO/$(basename "$0")" "$@"
 fi
-trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+
+# --- Evita esecuzioni sovrapposte e rileva quelle interrotte ---
+LOCK="$AUTO/.run.lock"
+INTERROTTA=""
+if ! mkdir "$LOCK" 2>/dev/null; then
+  PID_PRECEDENTE="$(cat "$LOCK/pid" 2>/dev/null || true)"
+  if [[ -n "$PID_PRECEDENTE" ]] && kill -0 "$PID_PRECEDENTE" 2>/dev/null; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Un'altra esecuzione è in corso (PID $PID_PRECEDENTE): esco." >> "$LOG"
+    exit 0
+  fi
+  # Blocco rimasto da un'esecuzione che non è arrivata alla fine (Mac spento o processo terminato)
+  INTERROTTA="$(cat "$LOCK/avvio" 2>/dev/null || echo 'data sconosciuta')"
+  rm -rf "$LOCK"
+  mkdir "$LOCK" || exit 1
+fi
+echo $$ > "$LOCK/pid"
+date '+%Y-%m-%d %H:%M' > "$LOCK/avvio"
+trap 'rm -rf "$LOCK"' EXIT
+trap 'echo "$(date "+%Y-%m-%d %H:%M") | INTERROTTA | esecuzione terminata da un segnale prima della fine" >> "$STORICO"; exit 1' TERM INT HUP
 
 # --- Da qui tutto l'output va anche nel log (sovrascritto a ogni esecuzione) ---
 exec > >(tee "$LOG") 2>&1
 
 log "=== Avvio automazione articolo giuridico ==="
+if [[ -n "$INTERROTTA" ]]; then
+  log "ATTENZIONE: l'esecuzione avviata il $INTERROTTA non è arrivata alla fine (Mac spento o processo terminato)."
+  storico "INTERROTTA | esecuzione avviata il $INTERROTTA non completata"
+fi
 log "Cartella: $RADICE | modalità: $([[ $PUSH -eq 1 ]] && echo 'pubblicazione' || echo 'TEST senza push')$([[ $FORCE -eq 1 ]] && echo ' | --force')"
 
 # --- Prerequisiti ---
@@ -81,6 +104,13 @@ RAMO="$(git branch --show-current)"
 [[ -n "$RAMO" ]] || fine_errore "Repository non su un branch (detached HEAD)."
 if [[ -n "$(git status --porcelain)" ]]; then
   git status --short
+  if [[ "$(git status --porcelain | grep -v -e '^ M automation/processed.json$' -e '^?? src/content/blog/[^/]*\.md$')" == "" ]] \
+     && git status --porcelain | grep -q '^?? src/content/blog/'; then
+    log "Sembra un articolo lasciato da un'esecuzione interrotta: rileggilo, poi pubblicalo con"
+    log "  npm run build && git add . && git commit -m \"Nuovo articolo giuridico automatico\" && git push"
+    log "oppure scartalo con: git restore automation/processed.json && rm src/content/blog/<slug>.md"
+    fine_errore "Articolo di un'esecuzione interrotta in attesa di revisione: nessun nuovo articolo oggi."
+  fi
   fine_errore "Ci sono modifiche non salvate nel progetto: salvale o annullale prima dell'automazione."
 fi
 if [[ $PUSH -eq 1 ]]; then

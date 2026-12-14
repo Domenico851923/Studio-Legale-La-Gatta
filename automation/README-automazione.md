@@ -12,6 +12,10 @@ Ogni giorno, al primo accesso al Mac, `automation/run-daily.sh`:
 6. ripete `npm run build`;
 7. aggiorna `last-run.txt`, fa commit e push sul branch attivo → Vercel pubblica il sito.
 
+Durante l'esecuzione il Mac resta sveglio (`caffeinate -i`), così lo stop per inattività non interrompe la redazione.
+Se un'esecuzione si interrompe comunque (Mac spento), la successiva lo segnala nel log e nello storico; se ha lasciato un
+articolo non pubblicato, lo script si ferma e indica i comandi per pubblicarlo dopo averlo riletto o per scartarlo.
+
 Se un passaggio fallisce, **non viene fatto alcun commit**: il motivo è in `automation/last-run.log` e compare una
 notifica di macOS. Lo storico sintetico di tutte le esecuzioni è in `automation/run-history.log`.
 
