@@ -11,6 +11,7 @@ Ogni giorno, al primo accesso al Mac, `automation/run-daily.sh`:
 5. controlla il risultato: un solo articolo nuovo, nessun altro file toccato, registro aggiornato, almeno 700 parole;
 6. ripete `npm run build`;
 7. aggiorna `last-run.txt`, fa commit e push sul branch attivo → Vercel pubblica il sito.
+8. attende che l'articolo sia online e avvisa Make (webhook) per la condivisione su Facebook e LinkedIn.
 
 Durante l'esecuzione il Mac resta sveglio (`caffeinate -i`), così lo stop per inattività non interrompe la redazione.
 Se un'esecuzione si interrompe comunque (Mac spento), la successiva lo segnala nel log e nello storico; se ha lasciato un
@@ -90,46 +91,61 @@ aggiorna i percorsi nel file `.plist` e ricaricalo.
 ricerca e lettura di pagine web, anche con `curl` in sola lettura (per verificare le pronunce su SentenzeWeb e sulle altre fonti primarie), `npm run build` e gli script di `automation/`.
 **Git è vietato a Claude**: commit e push li fa lo script solo dopo i controlli.
 
-## Condivisione su Facebook e LinkedIn (Make)
+## Condivisione su Facebook e LinkedIn (Make, via webhook)
 
-La condivisione sui social **non** è fatta da `run-daily.sh`: la gestiscono due scenari di Make che leggono il feed RSS
-del sito. Ogni articolo pubblicato dallo script entra nel feed dopo il deploy di Vercel (1–2 minuti) e Make lo
-condivide al controllo successivo.
+Dopo il push, `run-daily.sh` attende che l'articolo sia online su Vercel e **avvisa Make con un webhook**
+(`automation/notifica-social.mjs`). Make riceve i dati dell'articolo e pubblica il post. Non serve più che Make legga il
+feed RSS: il modulo RSS di Make restituiva un errore interno anche con il feed valido. Il feed `/rss.xml` resta attivo
+per i lettori RSS.
 
 | | Valore |
 |---|---|
-| Feed RSS | `https://www.avvocatolagatta.it/rss.xml` (scritto così, senza parentesi né altri caratteri) |
 | Scenario Facebook | Make `9167173` → Pagina **Avvocato Domenico La Gatta** (`https://www.facebook.com/profile.php?id=100054495578852`, categoria “Avvocato e studio legale”) |
 | Scenario LinkedIn | Make `9167633` → profilo `https://www.linkedin.com/in/domenico-la-gatta-57238631/` |
+| Indirizzi dei webhook | `automation/social-webhooks.env` (escluso da git; modello in `social-webhooks.env.example`) |
 
 **Facebook:** l'account è una **Pagina** (le nuove Pagine Facebook usano indirizzi `profile.php?id=…`), quindi la
-pubblicazione automatica è consentita. In Make va collegata con il modulo *Facebook Pages → Create a Post*, scegliendo
-la Pagina, non il profilo personale.
+pubblicazione automatica è consentita. In Make va usato il modulo *Facebook Pages → Create a Post* scegliendo la Pagina.
 
-**Configurazione consigliata degli scenari**
+### Configurazione (una sola volta)
 
-1. Modulo *RSS → Watch RSS feed items*, URL `https://www.avvocatolagatta.it/rss.xml`, *Maximum number of returned items* = 1.
-2. Al primo avvio, in *Choose where to start*, selezionare **From now on**: altrimenti Make ricondivide anche gli
-   articoli già pubblicati (quello del 14/12/2026 è già sulla Pagina Facebook).
-3. Testo del post: i campi *Title*, *Description* e *URL* del modulo RSS (titolo, una riga vuota, sintesi e link). L'anteprima (titolo, immagine,
-   descrizione) la generano Facebook e LinkedIn dai meta Open Graph della pagina.
-4. Pianificazione: ogni 1–3 ore è sufficiente (un articolo al giorno).
+1. In ciascuno dei due scenari sostituisci il modulo RSS con **Webhooks → Custom webhook** → *Add* → dai un nome
+   (es. “Articolo pubblicato – Facebook”) → *Save* → **Copy address to clipboard**.
+2. Incolla i due indirizzi in `automation/social-webhooks.env`:
 
-**Caratteristiche del feed** (`src/pages/rss.xml.ts`, generato a ogni build): RSS 2.0, UTF-8 senza BOM, risposta
-`200` con `Content-Type: application/rss+xml; charset=utf-8` (impostato in `vercel.json`), nessun blocco per user
-agent o indirizzi cloud, date RFC 822, articoli dal più recente. Controllo rapido:
+   ```
+   MAKE_WEBHOOK_FACEBOOK=https://hook.eu1.make.com/…
+   MAKE_WEBHOOK_LINKEDIN=https://hook.eu1.make.com/…
+   ```
+
+   Questi indirizzi sono privati: chi li conosce può far pubblicare post. Non vanno su GitHub (il file è già escluso).
+3. Fai riconoscere a Make i campi: nel modulo webhook premi **Redetermine data structure**, poi dal Terminale:
+
+   ```bash
+   cd ~/Sites/Sito && node automation/notifica-social.mjs occupazione-abusiva-terreno-risarcimento-danno --prova
+   ```
+
+   L'invio di prova ha `prova = true`: subito dopo il webhook aggiungi un **filtro** “prova *Equal to* false”
+   (operatore *Boolean*), così le prove non vengono mai pubblicate.
+4. Nel modulo Facebook/LinkedIn usa i campi ricevuti, ad esempio:
+   testo = `titolo` + riga vuota + `descrizione` + riga vuota + `hashtag`; link = `url`.
+   L'anteprima (titolo, immagine, descrizione) la generano Facebook e LinkedIn dai meta Open Graph della pagina.
+5. Salva e **attiva** gli scenari (*Scheduling: Immediately*, il valore predefinito per i webhook).
+
+**Dati inviati a Make:** `titolo`, `descrizione` (descrizione SEO), `url`, `categoria`, `sentenza`, `data`, `tag`,
+`hashtag`, `immagine` (URL dell'immagine di anteprima), `prova`.
+
+### Comandi utili
 
 ```bash
-curl -i https://www.avvocatolagatta.it/rss.xml
+node automation/notifica-social.mjs --test             # prova con dati fittizi "[TEST TECNICO – NON PUBBLICARE]"
+node automation/notifica-social.mjs <slug> --mostra    # mostra i dati senza inviare nulla
+node automation/notifica-social.mjs <slug> --prova     # invio di prova (filtrato dagli scenari)
+node automation/notifica-social.mjs <slug> --attendi   # invio reale, dopo aver atteso che la pagina sia online
 ```
 
-**Se Make segnala “Couldn't read the RSS feed … UnexpectedError”**
-
-- ricopiare l'URL a mano nel modulo RSS: un URL incollato con parentesi quadre o tonde (es. `[https://…](https://…)`)
-  non è un indirizzo valido;
-- usare *Run once* sul solo modulo RSS per vedere se il problema è nel feed o nei moduli successivi;
-- verificare il feed con il validatore W3C:
-  <https://validator.w3.org/feed/check.cgi?url=https://www.avvocatolagatta.it/rss.xml>;
-- in alternativa al modulo RSS: *HTTP → Make a request* (GET sull'URL del feed) seguito da *XML → Parse XML*.
+Se la condivisione non riesce (rete assente, scenario disattivato, errore di Make) l'articolo resta comunque
+pubblicato: il log lo segnala, lo storico registra “SOCIAL NON INVIATO” e compare una notifica. Per riprovare basta
+l'ultimo comando con lo slug dell'articolo.
 
 I testi dei post devono restare informativi e privi di toni promozionali o comparativi (artt. 17 e 35 CDF).

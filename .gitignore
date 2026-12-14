@@ -12,3 +12,6 @@ automation/last-run.log
 automation/run-history.log
 automation/launchd.log
 automation/.run.lock/
+
+# Indirizzi dei webhook di Make per la condivisione social (privati: chi li conosce può far pubblicare post)
+automation/social-webhooks.env

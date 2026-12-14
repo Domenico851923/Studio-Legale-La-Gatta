@@ -235,4 +235,14 @@ git push origin "$RAMO" || fine_errore "git push non riuscito: il commit è salv
 log "Pubblicato: $NUOVI → Vercel aggiornerà il sito in pochi minuti."
 storico "PUBBLICATO | $NUOVI | $RIGA_ESITO"
 avviso "Nuovo articolo pubblicato: $SLUG"
+
+# --- Condivisione social: avvisa Make (webhook) quando la pagina è online ---
+log "Condivisione social: attendo che l'articolo sia online e avviso Make…"
+if node automation/notifica-social.mjs "$SLUG" --attendi; then
+  log "Condivisione social completata (o nessun webhook configurato)."
+else
+  log "ATTENZIONE: condivisione social non riuscita. Per riprovare: node automation/notifica-social.mjs $SLUG --attendi"
+  storico "SOCIAL NON INVIATO | $SLUG"
+  avviso "Articolo online, ma condivisione social non riuscita: vedi last-run.log"
+fi
 log "=== Fine ==="
