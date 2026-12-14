@@ -8,8 +8,9 @@ import { articoliPubblicati } from '../utils/blog';
  */
 const TITOLO_CANALE = 'Avvocato Lagatta';
 
-const xml = (testo: string) =>
-  testo.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+// Escape minimo e universalmente compatibile: solo &, < e > (più " negli attributi).
+// Gli apostrofi restano letterali: alcuni lettori RSS non gestiscono l'entità &apos;.
+const xml = (testo: string) => testo.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = async ({ site }) => {
   const articoli = await articoliPubblicati();

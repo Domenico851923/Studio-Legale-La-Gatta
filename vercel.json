@@ -1,8 +1,35 @@
 {
   "trailingSlash": true,
   "redirects": [
-    { "source": "/chi-sono", "destination": "/chi-siamo/", "permanent": true },
-    { "source": "/aree-di-attivita/contrattualistica-e-recupero-crediti", "destination": "/aree-di-attivita/contrattualistica-e-consulenza-aziendale/", "permanent": true },
-    { "source": "/aree-di-attivita/diritto-immobiliare-e-condominiale", "destination": "/aree-di-attivita/obbligazioni-e-diritti-reali/", "permanent": true }
+    {
+      "source": "/chi-sono",
+      "destination": "/chi-siamo/",
+      "permanent": true
+    },
+    {
+      "source": "/aree-di-attivita/contrattualistica-e-recupero-crediti",
+      "destination": "/aree-di-attivita/contrattualistica-e-consulenza-aziendale/",
+      "permanent": true
+    },
+    {
+      "source": "/aree-di-attivita/diritto-immobiliare-e-condominiale",
+      "destination": "/aree-di-attivita/obbligazioni-e-diritti-reali/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/rss.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=300, must-revalidate"
+        }
+      ]
+    }
   ]
 }
