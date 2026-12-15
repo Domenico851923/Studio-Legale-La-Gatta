@@ -1,6 +1,6 @@
 # Automazione giornaliera degli articoli
 
-Ogni giorno, al primo accesso al Mac, `automation/run-daily.sh`:
+Ogni giorno, al primo accesso al Mac o entro un'ora dal primo risveglio dallo stop, `automation/run-daily.sh`:
 
 1. controlla `automation/last-run.txt` ed esce subito se ha già girato oggi (salvo `--force`);
 2. verifica che il progetto non abbia modifiche in sospeso e scarica gli aggiornamenti da GitHub (`git pull`);
@@ -50,7 +50,7 @@ Alla fine lo script indica il file creato. Per vederlo nel sito in locale: `npm 
 
 Esecuzione completa con pubblicazione, anche se ha già girato oggi: `automation/run-daily.sh --force`.
 
-## Avvio automatico all'accesso (launchd)
+## Avvio automatico (launchd)
 
 Il file `automation/launchd/com.studiolegale.lagatta.sentenze.plist` **non è attivo**. Attivalo solo dopo un test
 riuscito:
@@ -60,8 +60,23 @@ cp ~/Sites/Sito/automation/launchd/com.studiolegale.lagatta.sentenze.plist ~/Lib
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.studiolegale.lagatta.sentenze.plist
 ```
 
-Da quel momento lo script parte a ogni accesso al Mac (e subito, al momento dell'attivazione).
-Lo script aspetta fino a 5 minuti che la rete sia disponibile.
+Da quel momento lo script parte:
+
+- a ogni accesso al Mac (e subito, al momento dell'attivazione: `RunAtLoad`);
+- **ogni ora, al minuto 0** (`StartCalendarInterval`). Se a quell'ora il Mac è in stop, macOS esegue il controllo
+  appena si risveglia: così l'articolo parte anche se il Mac non viene riavviato, entro un'ora dal primo utilizzo.
+
+Se l'articolo del giorno è già stato pubblicato (`last-run.txt` = data di oggi) lo script esce subito senza fare
+nulla e senza scrivere nel log: resta sempre un solo articolo al giorno. Lo script aspetta fino a 5 minuti che la rete
+sia disponibile.
+
+Dopo ogni modifica al file `.plist` va ricopiato e ricaricato:
+
+```bash
+cp ~/Sites/Sito/automation/launchd/com.studiolegale.lagatta.sentenze.plist ~/Library/LaunchAgents/
+launchctl bootout gui/$(id -u)/com.studiolegale.lagatta.sentenze
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.studiolegale.lagatta.sentenze.plist
+```
 
 - **Avvio immediato di prova tramite launchd:** `launchctl kickstart -k gui/$(id -u)/com.studiolegale.lagatta.sentenze`
 - **Stato:** `launchctl print gui/$(id -u)/com.studiolegale.lagatta.sentenze | head -20`

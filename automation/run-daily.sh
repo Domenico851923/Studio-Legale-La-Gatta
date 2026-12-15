@@ -51,7 +51,7 @@ fine_errore() {
 
 # --- Controllo "già eseguito oggi" (prima di toccare il log, per non sovrascriverlo) ---
 if [[ $FORCE -eq 0 && -f "$ULTIMA" && "$(tr -d '[:space:]' < "$ULTIMA")" == "$OGGI" ]]; then
-  echo "[$(date '+%Y-%m-%d %H:%M:%S')] Già eseguito oggi ($OGGI): nessuna azione. Usa --force per ripetere." >> "$LOG"
+  # Uscita silenziosa: launchd avvia lo script ogni ora, il log resta quello dell'esecuzione del giorno.
   exit 0
 fi
 
