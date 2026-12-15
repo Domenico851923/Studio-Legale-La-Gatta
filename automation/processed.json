@@ -1,6 +1,6 @@
 {
   "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
-  "aggiornato": "2026-12-14",
+  "aggiornato": "2026-12-15",
   "elementi": [
     {
       "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
@@ -51,6 +51,16 @@
       "titoloFonte": "Occupazione abusiva del terreno: la perdita del godimento si prova anche per presunzioni",
       "fonte": "andreani-cassazione",
       "dataElaborazione": "2026-12-14"
+    },
+    {
+      "estremi": "Cass. civ., Sez. III, sent. 11 dicembre 2026, n. 31758",
+      "titolo": "Asta immobiliare e sequestro penale: chi prevale per la Cassazione",
+      "slug": "asta-immobiliare-sequestro-penale-confisca",
+      "categoria": "Aste Immobiliari",
+      "url": "https://www.cortedicassazione.it/it/civile_dettaglio.page?contentId=SZC54205",
+      "titoloFonte": "Cass. civ., Terza sezione, Sentenza n. 31758 del 11/12/2026",
+      "fonte": "cassazione-civile",
+      "dataElaborazione": "2026-12-15"
     }
   ]
 }
