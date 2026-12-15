@@ -17,6 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...articoli.map((a) => ({ percorso: `/blog/${a.id}/`, lastmod: ultimaModifica(a), priorita: '0.6' })),
     { percorso: '/contatti/', priorita: '0.8' },
     { percorso: '/privacy-policy/', priorita: '0.2' },
+    { percorso: '/cookie-policy/', priorita: '0.2' },
   ];
 
   const url = pagine

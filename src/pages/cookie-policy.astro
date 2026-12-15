@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import IntestazionePagina from '../components/IntestazionePagina.astro';
+import { site } from '../data/site';
+const { contatti: c } = site;
+---
+
+<Base titolo="Cookie Policy" descrizione="Cookie policy del sito dell'Avv. Domenico La Gatta: il sito utilizza solo cookie tecnici e non usa cookie di profilazione o di tracciamento pubblicitario.">
+  <IntestazionePagina titolo="Cookie policy" briciole={[{ label: 'Cookie Policy' }]} />
+  <section class="py-16">
+    <div class="container-sito prose prose-slate max-w-3xl prose-headings:font-serif">
+      <p><em>Ultimo aggiornamento: 15 dicembre 2026.</em></p>
+      <h2>Titolare del trattamento</h2>
+      <p>{site.avvocato}, {c.indirizzo}, {c.cap} {c.citta} — email {c.email}, PEC {c.pec}.</p>
+
+      <h2>Che cosa sono i cookie</h2>
+      <p>
+        I cookie sono piccoli file di testo che un sito memorizza nel browser dell’utente per farlo funzionare
+        correttamente o per raccogliere informazioni sulla navigazione. Si distinguono in cookie tecnici, necessari al
+        funzionamento del sito, e cookie di profilazione, usati per tracciare l’utente e proporgli pubblicità mirata.
+      </p>
+
+      <h2>Il sito</h2>
+      <p>
+        Questo è un sito informativo dello studio legale, composto da pagine statiche e ospitato sulla piattaforma
+        Vercel (Vercel Inc.). Non richiede registrazione e non prevede aree riservate.
+      </p>
+
+      <h2>Cookie utilizzati</h2>
+      <p>
+        Il sito utilizza esclusivamente cookie tecnici o strettamente necessari, cioè quelli indispensabili alla
+        trasmissione delle pagine e al corretto funzionamento del sito. Per questi cookie non è richiesto il consenso
+        dell’utente (art. 122 del Codice in materia di protezione dei dati personali, d.lgs. 196/2003, e Linee guida
+        del Garante per la protezione dei dati personali del 10 giugno 2021).
+      </p>
+      <p>Il sito <strong>non</strong> utilizza:</p>
+      <ul>
+        <li>cookie di profilazione;</li>
+        <li>cookie di tracciamento pubblicitario o di marketing;</li>
+        <li>strumenti di statistica o di analisi del comportamento dei visitatori.</li>
+      </ul>
+      <p>
+        I caratteri tipografici sono ospitati sullo stesso sito e i collegamenti a LinkedIn, Facebook e WhatsApp sono
+        semplici link: questi servizi non vengono caricati finché l’utente non li apre.
+      </p>
+
+      <h2>Mappa di Google Maps</h2>
+      <p>
+        Nella pagina Contatti la mappa dello studio non viene caricata automaticamente: appare solo se l’utente sceglie
+        di visualizzarla. In quel caso il contenuto è fornito da Google, che può impostare propri cookie secondo la
+        propria informativa (<a href="https://policies.google.com/technologies/cookies?hl=it" target="_blank" rel="noopener noreferrer">policies.google.com</a>).
+        Chi non desidera questi cookie può semplicemente non caricare la mappa: l’indirizzo dello studio è comunque
+        indicato nella pagina.
+      </p>
+
+      <h2>Come gestire i cookie dal browser</h2>
+      <p>
+        L’utente può in ogni momento visualizzare, bloccare o cancellare i cookie dalle impostazioni del proprio
+        browser. Bloccare i cookie tecnici può impedire il corretto funzionamento di alcune parti del sito.
+      </p>
+      <ul>
+        <li><strong>Google Chrome:</strong> Impostazioni › Privacy e sicurezza › Cookie di terze parti / Elimina dati di navigazione;</li>
+        <li><strong>Mozilla Firefox:</strong> Impostazioni › Privacy e sicurezza › Cookie e dati dei siti web;</li>
+        <li><strong>Safari (Mac):</strong> Impostazioni › Privacy › Gestisci dati siti web;</li>
+        <li><strong>Safari (iPhone e iPad):</strong> Impostazioni › Safari › Avanzate › Dati dei siti web;</li>
+        <li><strong>Microsoft Edge:</strong> Impostazioni › Cookie e autorizzazioni sito › Gestisci ed elimina cookie e dati del sito.</li>
+      </ul>
+      <p>
+        Le voci dei menu possono variare a seconda della versione del browser: in caso di dubbio è possibile consultare
+        la guida del browser utilizzato.
+      </p>
+
+      <h2>Diritti dell’interessato</h2>
+      <p>
+        Per ogni informazione sul trattamento dei dati personali e sull’esercizio dei diritti di cui agli artt. 15–22
+        GDPR è possibile scrivere a {c.email} e consultare l’<a href="/privacy-policy">informativa privacy</a>.
+      </p>
+    </div>
+  </section>
+</Base>
