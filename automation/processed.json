@@ -1,6 +1,6 @@
 {
   "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
-  "aggiornato": "2026-12-15",
+  "aggiornato": "2026-12-16",
   "elementi": [
     {
       "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
@@ -61,6 +61,16 @@
       "titoloFonte": "Cass. civ., Terza sezione, Sentenza n. 31758 del 11/12/2026",
       "fonte": "cassazione-civile",
       "dataElaborazione": "2026-12-15"
+    },
+    {
+      "estremi": "Cass. civ., Sez. III, ord. interlocutoria 24 novembre 2026, n. 30016",
+      "titolo": "Fondo patrimoniale e ipoteca del Fisco: decide la Cassazione",
+      "slug": "fondo-patrimoniale-ipoteca-esattoriale-sezioni-unite",
+      "categoria": "Tutela del Patrimonio",
+      "url": "https://www.cortedicassazione.it/it/civile_dettaglio.page?contentId=SZC53898",
+      "titoloFonte": "Cass. civ., Terza sezione, Ordinanza interlocutoria n. 30016 del 24/11/2026",
+      "fonte": "cassazione-civile",
+      "dataElaborazione": "2026-12-16"
     }
   ]
 }
