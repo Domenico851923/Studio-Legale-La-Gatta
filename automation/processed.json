@@ -1,6 +1,6 @@
 {
   "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
-  "aggiornato": "2026-12-16",
+  "aggiornato": "2026-12-17",
   "elementi": [
     {
       "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
@@ -71,6 +71,16 @@
       "titoloFonte": "Cass. civ., Terza sezione, Ordinanza interlocutoria n. 30016 del 24/11/2026",
       "fonte": "cassazione-civile",
       "dataElaborazione": "2026-12-16"
+    },
+    {
+      "estremi": "Cass. civ., Sez. II, ord. 28 novembre 2026, n. 30397",
+      "titolo": "Credito frazionato e due decreti ingiuntivi: la Cassazione",
+      "slug": "credito-frazionato-due-decreti-ingiuntivi",
+      "categoria": "Recupero Crediti",
+      "url": "https://news.avvocatoandreani.it/articoli/credito-frazionato-legittimi-due-decreti-ingiuntivi-primo-provvisoriamente-esecutivo-109039.html",
+      "titoloFonte": "Credito frazionato: legittimi due decreti ingiuntivi se il primo è provvisoriamente esecutivo",
+      "fonte": "andreani-cassazione",
+      "dataElaborazione": "2026-12-17"
     }
   ]
 }
