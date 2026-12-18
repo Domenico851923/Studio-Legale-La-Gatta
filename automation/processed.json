@@ -1,6 +1,6 @@
 {
   "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
-  "aggiornato": "2026-12-17",
+  "aggiornato": "2026-12-18",
   "elementi": [
     {
       "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
@@ -81,6 +81,16 @@
       "titoloFonte": "Credito frazionato: legittimi due decreti ingiuntivi se il primo è provvisoriamente esecutivo",
       "fonte": "andreani-cassazione",
       "dataElaborazione": "2026-12-17"
+    },
+    {
+      "estremi": "Cass. civ., Sez. III, ord. 7 dicembre 2026, n. 31261",
+      "titolo": "Pedone investito vicino alle strisce: cosa dice la Cassazione",
+      "slug": "pedone-investito-vicino-strisce-concorso-colpa",
+      "categoria": "Responsabilità Civile e Risarcimento Danni",
+      "url": "https://news.avvocatoandreani.it/articoli/pedone-investito-metro-strisce-nessun-concorso-colpa-sola-distanza-109060.html",
+      "titoloFonte": "Pedone investito a un metro dalle strisce: nessun concorso di colpa per la sola distanza",
+      "fonte": "andreani-cassazione",
+      "dataElaborazione": "2026-12-18"
     }
   ]
 }
