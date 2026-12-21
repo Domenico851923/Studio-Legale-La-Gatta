@@ -1,6 +1,6 @@
 {
   "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
-  "aggiornato": "2026-12-18",
+  "aggiornato": "2026-12-21",
   "elementi": [
     {
       "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
@@ -91,6 +91,16 @@
       "titoloFonte": "Pedone investito a un metro dalle strisce: nessun concorso di colpa per la sola distanza",
       "fonte": "andreani-cassazione",
       "dataElaborazione": "2026-12-18"
+    },
+    {
+      "estremi": "Cass. civ., Sez. III, ord. 19 novembre 2026, n. 29675",
+      "titolo": "Affitto e accordo separato per gli arredi: la Cassazione",
+      "slug": "locazione-canone-nero-accordo-separato-arredi",
+      "categoria": "Contrattualistica e Consulenza Aziendale",
+      "url": "https://news.avvocatoandreani.it/articoli/locazione-abitativa-nullo-accordo-separato-arredi-cantina-che-nasconde-parte-canone-109027.html",
+      "titoloFonte": "Locazione abitativa: nullo l'accordo separato su arredi e cantina che nasconde parte del canone",
+      "fonte": "andreani-contratti",
+      "dataElaborazione": "2026-12-21"
     }
   ]
 }
