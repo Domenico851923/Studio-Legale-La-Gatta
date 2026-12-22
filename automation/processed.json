@@ -1,6 +1,6 @@
 {
   "descrizione": "Registro dei casi già elaborati: prima di scrivere, verificare che URL, titolo della fonte o estremi della pronuncia non compaiano qui. Dopo la pubblicazione, aggiungere un elemento.",
-  "aggiornato": "2026-12-21",
+  "aggiornato": "2026-12-22",
   "elementi": [
     {
       "estremi": "Cass. civ., Sez. Un., 11 luglio 2018, n. 18287",
@@ -101,6 +101,16 @@
       "titoloFonte": "Locazione abitativa: nullo l'accordo separato su arredi e cantina che nasconde parte del canone",
       "fonte": "andreani-contratti",
       "dataElaborazione": "2026-12-21"
+    },
+    {
+      "estremi": "Cass. civ., Sez. II, ord. 7 dicembre 2026, n. 31236",
+      "titolo": "Casa costruita sul terreno del coniuge: di chi è? La Cassazione",
+      "slug": "casa-costruita-terreno-coniuge-comunione-legale-accessione",
+      "categoria": "Diritto di Famiglia e Successioni",
+      "url": "https://news.avvocatoandreani.it/articoli/costruzione-terreno-solo-coniuge-comunione-legale-non-prevale-accessione-109076.html",
+      "titoloFonte": "Costruzione sul terreno di un solo coniuge: la comunione legale non prevale sull'accessione",
+      "fonte": "andreani-famiglia",
+      "dataElaborazione": "2026-12-22"
     }
   ]
 }
